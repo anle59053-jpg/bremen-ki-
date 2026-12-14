@@ -17,7 +17,7 @@ index.html              Startseite, Reihenfolge der Sektionen:
                         Navbar → Hero mit Live-Demo (#top) → Vorher/Nachher (#vergleich) → Lösungen (#loesungen)
                         → Ersparnis-Rechner (#rechner) → Praxis-Cases (#cases) → Vorteile (#vorteile)
                         → Ablauf (#ablauf) → FAQ (#faq) → Kontakt (#kontakt) → Mobile Sticky-CTA → Footer
-impressum.html          Impressum nach § 5 DDG (Platzhalter in <span class="ph">[…]</span>)
+impressum.html          Impressum nach § 5 DDG (Anton Gering, AG KI – Digitalisierung & Automation, Kleinunternehmer § 19 UStG)
 datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind CDN, Telegram)
 assets/css/styles.css   Ergänzende Styles: .glass, .reveal, .range, .field, .legal, Navbar-Scrollzustand;
                         ab Block "v2": .phone/.chat/.msg-* (Demo), .vs-* (Vergleich), .case-* (Cases), .faq, .sticky-cta
@@ -36,7 +36,9 @@ README.md               Anleitung (RU) für GitHub Pages
 - Glass-Cards: `glass` (+ `glass-hover` für Hover-Lift).
 - Marke: **AG KI** (Logo = Monogramm-Badge `AG` mit Emerald→Electric-Verlauf + Text `AG KI • Bremen`).
   Seitentitel/OG: `AG KI Bremen – KI-Automatisierung & Digitale Assistenten für Unternehmen`.
-  Rechtstexte enthalten weiterhin Platzhalter `[…]` in `.ph`-Spans.
+- Kontaktdaten (überall identisch halten: Impressum, Datenschutz Ziff. 1, `#kontakt`, Footer, JSON-LD, `FALLBACK_EMAIL`):
+  Anton Gering · AG KI – Digitalisierung & Automation · Kurfürstenallee 50a, 28211 Bremen (Schwachhausen) ·
+  Tel. `+49 176 10312819` (`tel:+4917610312819`) · E-Mail `info@ag-ki.de` (einzige Mailadresse der Website).
 - Rechner: Formel `Stunden/Woche × AUTOMATION_SHARE (0,75) × WORK_WEEKS (46)`, Euro = × `HOURLY_RATE` (35 €).
   Bei Änderung der Parameter den Annahmen-Text in `#rechner` in `index.html` mit anpassen.
 - Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.

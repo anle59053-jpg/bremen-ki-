@@ -15,7 +15,7 @@ const CONFIG = {
   TELEGRAM_BOT_TOKEN: '',          // z. B. '1234567890:AAH...'
   CHAT_ID: '',                     // z. B. '123456789'
   PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {name, company, contact, task, page}
-  FALLBACK_EMAIL: 'kontakt@example.de',
+  FALLBACK_EMAIL: 'info@ag-ki.de',
   HOURLY_RATE: 35,                 // € pro Stunde (Rechner)
   AUTOMATION_SHARE: 0.75,          // Anteil der Routine, der realistisch automatisierbar ist
   WORK_WEEKS: 46                   // Arbeitswochen pro Jahr (abzgl. Urlaub/Feiertage)
