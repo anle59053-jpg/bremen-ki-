@@ -13,9 +13,17 @@ body { background: var(--bg); text-rendering: optimizeLegibility; -webkit-font-s
    clip statt hidden → erzeugt keinen Scroll-Container (fixed Navbar, Anker, scrollIntoView bleiben intakt). */
 body { overflow-wrap: break-word; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
-/* Sektionen mit .glow-Deko: horizontal abschneiden, vertikal darf der Schein weich überlaufen */
-.clip-x { overflow: hidden; }
-@supports (overflow: clip) { .clip-x { overflow: visible; overflow-x: clip; } }
+/* .glow-Deko außerhalb des Hero immer in .glow-wrap: overflow:hidden auf einem normalen Element
+   wird von allen Browsern (auch älterem iOS-Safari) zuverlässig beachtet – anders als clip auf html/body. */
+.glow-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* Grid-Spalten dürfen nicht durch lange Wörter breiter als der Container werden */
+.grid > * { min-width: 0; }
+/* Lange deutsche Komposita auf Mobilgeräten silbengerecht trennen (lang="de") */
+@media (max-width: 639px) {
+  /* nur lange Wörter trennen (≥ 12 Zeichen, je ≥ 5 vor/nach der Trennung); h1 bewusst ohne Trennung */
+  h2, h3 { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 12 5 5;
+           -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 5; }
+}
 
 /* Sticky-Navbar darf Anker nicht verdecken */
 section[id] { scroll-margin-top: 5.5rem; }
