@@ -66,3 +66,12 @@ npx -y html-validate@9 *.html      # HTML-Validierung (aktuell 0 Fehler)
 node --check assets/js/main.js
 python3 -m http.server 8000        # lokal ansehen: http://localhost:8000
 ```
+
+## Deployment (STRIKTE REGEL)
+Nach **jeder** Änderung an Design, Texten oder Code in diesem Repository ist ohne Rückfrage sofort
+zu veröffentlichen, damit die Live-Site auf GitHub Pages aktualisiert wird:
+```bash
+git add . && git commit -m "Update website" && git push origin main
+```
+- Vorher die Prüfungen aus „Prüfen“ ausführen (keine neuen Validator-Fehler, `node --check` ok).
+- Keine Geheimnisse committen (z. B. echter Telegram-Token in `CONFIG`, `.env`) – in dem Fall stoppen und nachfragen.
