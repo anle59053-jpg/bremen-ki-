@@ -1,4 +1,4 @@
-# Лендинг [BRAND_NAME] • Bremen
+# Лендинг AG KI • Bremen
 
 Статический сайт (HTML + Tailwind CDN + JS). Сборка не нужна, работает на GitHub Pages бесплатно.
 
@@ -6,7 +6,7 @@
 
 | Что | Где |
 |---|---|
-| Название бренда | Заменить `[BRAND_NAME]` во всех `.html` (поиск и замена по проекту) |
+| Название бренда | Уже задано: **AG KI** (логотип-монограмма `AG` в шапке/футере, `<title>` и мета-теги). Для смены — поиск и замена `AG KI` по `.html` |
 | Ваши данные | `impressum.html` и `datenschutz.html` — всё в квадратных скобках `[…]` |
 | E-Mail для запасного варианта | `assets/js/main.js` → `FALLBACK_EMAIL` |
 | Telegram | `assets/js/main.js` → `TELEGRAM_BOT_TOKEN` и `CHAT_ID` (см. ниже) |

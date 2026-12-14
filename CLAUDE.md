@@ -34,7 +34,9 @@ README.md               Anleitung (RU) für GitHub Pages
   Ausblenden greift nur bei `html.js` (wird im `<head>` gesetzt) → ohne JS bleibt alles sichtbar.
   `prefers-reduced-motion` wird respektiert.
 - Glass-Cards: `glass` (+ `glass-hover` für Hover-Lift).
-- Platzhalter: `[BRAND_NAME]` überall global ersetzen; Rechtstexte enthalten `[…]` in `.ph`-Spans.
+- Marke: **AG KI** (Logo = Monogramm-Badge `AG` mit Emerald→Electric-Verlauf + Text `AG KI • Bremen`).
+  Seitentitel/OG: `AG KI Bremen – KI-Automatisierung & Digitale Assistenten für Unternehmen`.
+  Rechtstexte enthalten weiterhin Platzhalter `[…]` in `.ph`-Spans.
 - Rechner: Formel `Stunden/Woche × AUTOMATION_SHARE (0,75) × WORK_WEEKS (46)`, Euro = × `HOURLY_RATE` (35 €).
   Bei Änderung der Parameter den Annahmen-Text in `#rechner` in `index.html` mit anpassen.
 - Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.
