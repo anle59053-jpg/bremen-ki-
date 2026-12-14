@@ -33,7 +33,7 @@ README.md               Anleitung (RU) für GitHub Pages
 - Scroll-Animation: Element bekommt Klasse `reveal`, optional Verzögerung per `style="--d:120ms"`.
   Ausblenden greift nur bei `html.js` (wird im `<head>` gesetzt) → ohne JS bleibt alles sichtbar.
   `prefers-reduced-motion` wird respektiert.
-- Glass-Cards: `glass` (+ `glass-hover` für Hover-Lift).
+- Glass-Cards: `glass` (+ `glass-hover` für Hover-Lift). Bewusst **ohne** `backdrop-filter` (Scroll-Performance); `.glow` nutzt Maske statt `filter: blur`.
 - Deko-`.glow` außerhalb des Hero: Sektion braucht Klasse `clip-x`, sonst entsteht auf Mobilgeräten horizontaler Leerraum (Wischen nach rechts).
 - Marke: **AG KI** (Logo = Monogramm-Badge `AG` mit Emerald→Electric-Verlauf + Text `AG KI • Bremen`).
   Seitentitel/OG: `AG KI Bremen – KI-Automatisierung & Digitale Assistenten für Unternehmen`.

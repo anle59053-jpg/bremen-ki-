@@ -30,13 +30,19 @@ section[id] { scroll-margin-top: 5.5rem; }
           mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
 }
 .glow { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; }
+/* Performance: weicher Verlauf per Maske statt teurem blur(90px) – sonst ruckelt das Scrollen.
+   Browser ohne mask-image behalten den blur-Fallback. */
+@supports ((mask-image: radial-gradient(#000, transparent)) or (-webkit-mask-image: radial-gradient(#000, transparent))) {
+  .glow { filter: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+            mask-image: radial-gradient(closest-side, #000 0%, rgba(0,0,0,.55) 45%, transparent 100%); }
+}
 
 /* Glass-Cards */
 .glass {
-  background: linear-gradient(180deg, rgba(30, 41, 59, .55), rgba(15, 23, 42, .45));
+  /* bewusst ohne backdrop-filter: 18 Karten × Hintergrund-Blur pro Scroll-Frame = Ruckeln; Hintergrund dafür etwas dichter */
+  background: linear-gradient(180deg, rgba(30, 41, 59, .68), rgba(15, 23, 42, .6));
   border: 1px solid rgba(148, 163, 184, .12);
-  -webkit-backdrop-filter: blur(14px);
-          backdrop-filter: blur(14px);
 }
 .glass-hover { transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s, box-shadow .35s; }
 .glass-hover:hover {
@@ -51,7 +57,7 @@ section[id] { scroll-margin-top: 5.5rem; }
 }
 
 /* Scroll-Reveal – nur aktiv, wenn JS läuft (html.js), sonst ist alles sichtbar */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
