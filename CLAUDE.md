@@ -34,6 +34,7 @@ README.md               Anleitung (RU) für GitHub Pages
   Ausblenden greift nur bei `html.js` (wird im `<head>` gesetzt) → ohne JS bleibt alles sichtbar.
   `prefers-reduced-motion` wird respektiert.
 - Glass-Cards: `glass` (+ `glass-hover` für Hover-Lift).
+- Deko-`.glow` außerhalb des Hero: Sektion braucht Klasse `clip-x`, sonst entsteht auf Mobilgeräten horizontaler Leerraum (Wischen nach rechts).
 - Marke: **AG KI** (Logo = Monogramm-Badge `AG` mit Emerald→Electric-Verlauf + Text `AG KI • Bremen`).
   Seitentitel/OG: `AG KI Bremen – KI-Automatisierung & Digitale Assistenten für Unternehmen`.
 - Kontaktdaten (überall identisch halten: Impressum, Datenschutz Ziff. 1, `#kontakt`, Footer, JSON-LD, `FALLBACK_EMAIL`):

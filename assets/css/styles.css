@@ -9,6 +9,13 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+/* Kein horizontales Wischen ins Leere (z. B. iPhone): nichts darf breiter als der Viewport werden.
+   clip statt hidden → erzeugt keinen Scroll-Container (fixed Navbar, Anker, scrollIntoView bleiben intakt). */
+body { overflow-wrap: break-word; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+/* Sektionen mit .glow-Deko: horizontal abschneiden, vertikal darf der Schein weich überlaufen */
+.clip-x { overflow: hidden; }
+@supports (overflow: clip) { .clip-x { overflow: visible; overflow-x: clip; } }
 
 /* Sticky-Navbar darf Anker nicht verdecken */
 section[id] { scroll-margin-top: 5.5rem; }
