@@ -14,7 +14,7 @@
 const CONFIG = {
   TELEGRAM_BOT_TOKEN: '',          // z. B. '1234567890:AAH...'
   CHAT_ID: '',                     // z. B. '123456789'
-  PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {name, company, contact, task, page}
+  PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {name, company, contact, topic, callback, task, page}
   FALLBACK_EMAIL: 'info@ag-ki.de',
   HOURLY_RATE: 35,                 // € pro Stunde (Rechner)
   AUTOMATION_SHARE: 0.75,          // Anteil der Routine, der realistisch automatisierbar ist
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const buildMailto = d => {
     const subject = `Anfrage Erstgespräch – ${d.company || d.name}`;
-    const body = `Name: ${d.name}\nUnternehmen: ${d.company}\nKontakt: ${d.contact}\n\nAufgabe:\n${d.task}`;
+    const body = `Name: ${d.name}\nUnternehmen: ${d.company || '–'}\nKontakt: ${d.contact}\nAnliegen: ${d.topic || '–'}\nRückruf: ${d.callback || '–'}\n\nAufgabe:\n${d.task}`;
     return `mailto:${CONFIG.FALLBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -129,7 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
       `🆕 <b>Neue Anfrage über die Website</b>\n\n` +
       `👤 <b>Name:</b> ${escapeHtml(d.name)}\n` +
       `🏢 <b>Unternehmen:</b> ${escapeHtml(d.company || '–')}\n` +
-      `📬 <b>Kontakt:</b> ${escapeHtml(d.contact)}\n\n` +
+      `📬 <b>Kontakt:</b> ${escapeHtml(d.contact)}\n` +
+      `🎯 <b>Anliegen:</b> ${escapeHtml(d.topic || '–')}\n` +
+      `⏰ <b>Rückruf:</b> ${escapeHtml(d.callback || '–')}\n\n` +
       `📝 <b>Aufgabe:</b>\n${escapeHtml(d.task)}\n\n` +
       `🌐 ${escapeHtml(location.href)}`;
     // URLSearchParams = "simple request" → kein CORS-Preflight nötig
@@ -171,6 +173,8 @@ document.addEventListener('DOMContentLoaded', () => {
       name: f('name').value.trim(),
       company: f('company').value.trim(),
       contact: f('contact').value.trim(),
+      topic: f('topic') ? f('topic').value : '',
+      callback: f('callback') ? f('callback').value : '',
       task: f('task').value.trim()
     };
 
@@ -468,13 +472,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const hero = document.getElementById('top');
   const contact = document.getElementById('kontakt');
   if (!cta || !hero || !contact || !('IntersectionObserver' in window)) return;
-  const link = cta.querySelector('a');
+  const links = cta.querySelectorAll('a');   // Erstgespräch + Anrufen
   const state = { hero: true, contact: false };
   const update = () => {
     const show = !state.hero && !state.contact;
     cta.classList.toggle('is-shown', show);
     cta.setAttribute('aria-hidden', String(!show));
-    link.tabIndex = show ? 0 : -1;
+    links.forEach(l => { l.tabIndex = show ? 0 : -1; });
   };
   new IntersectionObserver(([e]) => { state.hero = e.isIntersecting; update(); }, { threshold: 0.05 }).observe(hero);
   new IntersectionObserver(([e]) => { state.contact = e.isIntersecting; update(); }, { threshold: 0 }).observe(contact);

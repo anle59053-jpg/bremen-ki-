@@ -93,6 +93,9 @@ section[id] { scroll-margin-top: 5.5rem; }
 .field::placeholder { color: #64748B; }
 .field:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 4px rgba(16,185,129,.15); }
 .field[aria-invalid="true"] { border-color: #F87171; }
+/* Auswahllisten: dunkles natives Dropdown (sonst weiße Liste mit heller Schrift unter Windows) */
+select.field { color-scheme: dark; cursor: pointer; }
+select.field option { background: #0F172A; color: #F1F5F9; }
 
 /* Rechtstexte */
 .legal h2 { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 1.35rem; font-weight: 700; color: #F8FAFC; margin: 2.5rem 0 .75rem; }

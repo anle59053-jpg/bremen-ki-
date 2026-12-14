@@ -14,7 +14,7 @@ Sprache der Website: **Deutsch** (Geschäftsdeutsch, Sie-Form). Die Doku für de
 ## Struktur
 ```
 index.html              Startseite, Reihenfolge der Sektionen:
-                        Navbar → Hero mit Live-Demo (#top) → Vorher/Nachher (#vergleich) → Lösungen (#loesungen)
+                        Navbar → Hero mit Live-Demo (#top) → Situationen (#situation, Einstieg nach Problem) → Vorher/Nachher (#vergleich) → Lösungen (#loesungen)
                         → Ersparnis-Rechner (#rechner) → Praxisbeispiele (#cases) → Vorteile (#vorteile)
                         → Ablauf (#ablauf) → FAQ (#faq) → Kontakt (#kontakt) → Mobile Sticky-CTA → Footer
 impressum.html          Impressum nach § 5 DDG (Anton Gering, AG KI – Digitalisierung & Automation, Kleinunternehmer § 19 UStG)
@@ -42,6 +42,7 @@ README.md               Anleitung (RU) für GitHub Pages
   Tel. `+49 176 10312819` (`tel:+4917610312819`) · E-Mail `info@ag-ki.de` (einzige Mailadresse der Website).
 - Rechner: Formel `Stunden/Woche × AUTOMATION_SHARE (0,75) × WORK_WEEKS (46)`, Euro = × `HOURLY_RATE` (35 €).
   Bei Änderung der Parameter den Annahmen-Text in `#rechner` in `index.html` mit anpassen.
+- Formular-Felder: name, company, contact, topic (Anliegen, optional), callback (Rückrufzeit, optional), task. Neue Felder immer auch in Telegram-Text, mailto, Datenschutz Ziff. 5 ergänzen.
 - Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.
   Telegram-Aufruf nutzt `URLSearchParams` (kein CORS-Preflight). Nutzereingaben werden HTML-escaped.
   Ändert sich der Zustellweg, Abschnitt 5 in `datenschutz.html` anpassen.
