@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KI-Automatisierung in Bremen | [BRAND_NAME] – DSGVO-konforme digitale Assistenten</title>
+  <meta name="description" content="KI-Automatisierung für Unternehmen in Bremen: E-Mail-Bearbeitung, Dokumenten- und Belegverarbeitung, DIN-5008-Korrespondenz und CRM-Zusammenfassungen. 100 % DSGVO-konform, Hosting in Deutschland.">
+  <meta name="theme-color" content="#0B1120">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="KI-Automatisierung & Digitale Assistenten für Unternehmen in Bremen">
+  <meta property="og:description" content="Sparen Sie 10–15 Stunden Büroarbeit pro Woche. Live-Demo direkt auf der Seite – DSGVO-konform, Hosting in Deutschland, ohne Abo-Fallen.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Schriften über Bunny Fonts (EU, ohne Tracking) statt Google Fonts -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700|plus-jakarta-sans:600,700,800&amp;display=swap">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "[BRAND_NAME]",
+    "description": "KI-Automatisierung und digitale Assistenten für Unternehmen in Bremen",
+    "areaServed": "Bremen",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bremen", "postalCode": "28209", "addressCountry": "DE" },
+    "availableLanguage": ["de", "ru", "nl"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sind unsere Kundendaten wirklich 100 % DSGVO-konform geschützt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ihr Assistent läuft auf einem eigenen Server bei Hetzner in Deutschland – auf Wunsch auch auf Ihrer bestehenden Infrastruktur. Sie erhalten einen Auftragsverarbeitungsvertrag (AVV) und eine Dokumentation der Datenflüsse. Ihre Daten werden nicht zum Training von KI-Modellen verwendet."}}, {"@type": "Question", "name": "Was passiert, wenn die KI einen Fehler macht?", "acceptedAnswer": {"@type": "Answer", "text": "Dafür gibt es das Human-in-the-Loop-Prinzip: Kritische E-Mails, Briefe oder Zahlungen gehen nie ungeprüft raus. Sie erhalten einen fertigen Entwurf und entscheiden per Freigabe-Button. Routineantworten können Sie – wenn gewünscht – schrittweise vollautomatisch freischalten."}}, {"@type": "Question", "name": "Brauchen unsere Mitarbeiter IT-Kenntnisse?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Bedienung erfolgt über Werkzeuge, die Ihr Team bereits nutzt: Telegram, WhatsApp oder E-Mail. Kein neues Programm, keine Schulungstage – eine kurze Einweisung von 15 Minuten genügt."}}, {"@type": "Question", "name": "Welche laufenden Kosten entstehen nach der Einrichtung?", "acceptedAnswer": {"@type": "Answer", "text": "Nur die reinen Server- und API-Verbrauchskosten von ca. 5–25 € pro Monat, abhängig vom Volumen. Keine teuren Pro-Platz-Lizenzen, kein Pflicht-Abo. Support und Erweiterungen buchen Sie nur, wenn Sie sie brauchen."}}, {"@type": "Question", "name": "Funktioniert das mit unserer bestehenden Software?", "acceptedAnswer": {"@type": "Answer", "text": "In den allermeisten Fällen ja: E-Mail-Postfächer (Outlook, Gmail, IMAP), DATEV-Exporte, gängige CRMs, Cloud-Speicher und Kalender lassen sich anbinden. Was im Detail möglich ist, klären wir im kostenlosen 15-Minuten-Gespräch."}}]}
+  </script>
+</head>
+<body class="bg-ink-950 font-sans text-slate-300 antialiased selection:bg-emerald-500/30 selection:text-white">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-ink-950">Zum Inhalt springen</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20" aria-label="Hauptnavigation">
+      <a href="#top" class="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white">
+        <img src="assets/img/favicon.svg" alt="" width="32" height="32" class="h-8 w-8">
+        <span>[BRAND_NAME] <span class="text-emerald-400">•</span> <span class="font-semibold text-slate-400">Bremen</span></span>
+      </a>
+
+      <ul class="hidden items-center gap-1 text-sm font-medium lg:flex">
+        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#loesungen">Lösungen</a></li>
+        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#cases">Praxis-Cases</a></li>
+        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#ablauf">Ablauf</a></li>
+        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#vorteile">Vorteile</a></li>
+        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="#kontakt" class="hidden rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-ink-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:inline-flex">Erstgespräch buchen</a>
+        <button id="menu-btn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-white lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menü öffnen">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink-950/95 backdrop-blur-xl lg:hidden">
+      <ul class="mx-auto max-w-7xl space-y-1 px-5 py-4 text-base font-medium sm:px-8">
+        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#loesungen">Lösungen</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#cases">Praxis-Cases</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#ablauf">Ablauf</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#vorteile">Vorteile</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#faq">FAQ</a></li>
+        <li class="pt-2"><a class="block rounded-xl bg-emerald-500 px-4 py-3 text-center font-semibold text-ink-950" href="#kontakt">Erstgespräch buchen</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative overflow-hidden pb-16 pt-28 sm:pt-36 lg:pb-28 lg:pt-40">
+      <div class="bg-grid absolute inset-0" aria-hidden="true"></div>
+      <div class="glow -top-40 left-1/4 h-[28rem] w-[28rem] bg-emerald-500/20 sm:w-[40rem]" aria-hidden="true"></div>
+      <div class="glow right-[-8rem] top-48 h-96 w-96 bg-electric-500/20" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <!-- Text -->
+        <div class="lg:col-span-7">
+          <p class="reveal inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300 sm:text-sm">
+            <span class="relative flex h-2 w-2"><span class="animate-pulse-slow absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
+            🇩🇪 100 % DSGVO-konform • Hosting in Deutschland
+          </p>
+
+          <h1 class="reveal mt-6 font-display text-[2.35rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[4.1rem]" style="--d:80ms">
+            <span class="text-gradient">KI-Automatisierung</span> &amp; Digitale Assistenten für Unternehmen in Bremen
+          </h1>
+
+          <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-slate-400 sm:text-xl" style="--d:160ms">
+            Sparen Sie 10–15 Stunden Büroarbeit pro Woche. Wir entwickeln maßgeschneiderte KI-Lösungen für E-Mail-Bearbeitung, Dokumentenmanagement und Kundenkommunikation – ohne teure Abo-Fallen.
+          </p>
+
+          <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style="--d:240ms">
+            <a href="#kontakt" class="group inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-7 py-4 text-base font-semibold text-ink-950 shadow-xl shadow-emerald-500/25 transition hover:bg-emerald-400">
+              Kostenloses Erstgespräch (15 Min.)
+              <svg class="h-5 w-5 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#cases" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10">
+              Praxis-Beispiele ansehen
+            </a>
+          </div>
+
+          <dl class="reveal mt-10 grid max-w-xl grid-cols-3 gap-3" style="--d:320ms">
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+              <dt class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Antwortzeit</dt>
+              <dd class="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">≈ 10 Sek.</dd>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+              <dt class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Prototyp</dt>
+              <dd class="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">48 Std.</dd>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+              <dt class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Betrieb ab</dt>
+              <dd class="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">5 €/Mon.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Live-Demo -->
+        <div class="reveal lg:col-span-5" style="--d:200ms">
+          <div class="mx-auto w-full max-w-[23rem]">
+            <div class="mb-4 flex items-center justify-center gap-2 text-xs font-medium text-slate-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-slow" aria-hidden="true"></span>
+              Live-Demo – Szenario wählen und zusehen
+            </div>
+
+            <div class="grid grid-cols-2 gap-1 rounded-2xl border border-white/10 bg-ink-900/80 p-1" role="tablist" aria-label="Demo-Szenarien">
+              <button type="button" role="tab" id="tab-buero" class="demo-tab" aria-selected="true" aria-controls="chat" data-scenario="buero">
+                <span aria-hidden="true">🧾</span> Büro &amp; Rechnungen
+              </button>
+              <button type="button" role="tab" id="tab-immo" class="demo-tab" aria-selected="false" aria-controls="chat" data-scenario="immo" tabindex="-1">
+                <span aria-hidden="true">🏠</span> Immobilien-Anfragen
+              </button>
+            </div>
+
+            <div class="phone mt-4">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="flex items-center gap-3 border-b border-white/5 bg-ink-900/95 px-4 pb-3 pt-9">
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-electric-500 text-sm font-bold text-ink-950" aria-hidden="true">KI</div>
+                  <div class="min-w-0">
+                    <p id="chat-title" class="truncate text-sm font-semibold text-white">Büro-Assistent</p>
+                    <p id="chat-sub" class="truncate text-[11px] text-emerald-400">online · Server in Deutschland</p>
+                  </div>
+                  <button type="button" id="demo-replay" class="ml-auto rounded-full p-2 text-slate-400 transition hover:bg-white/10 hover:text-white" aria-label="Demo neu starten">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                </div>
+                <div id="chat" class="chat" role="log" aria-live="polite" aria-labelledby="chat-title" tabindex="0"></div>
+                <div class="flex items-center gap-2 border-t border-white/5 bg-ink-900/95 px-3 py-3" aria-hidden="true">
+                  <div class="flex-1 rounded-full bg-white/5 px-4 py-2 text-xs text-slate-500">Nachricht …</div>
+                  <div class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-ink-950">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-center text-[11px] text-slate-500">Vereinfachte Demo mit Beispieldaten. Kritische Aktionen erst nach Ihrer Freigabe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VORHER / NACHHER ============ -->
+    <section id="vergleich" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Vorher vs. Nachher</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Derselbe Büroalltag. Zwei Welten.</h2>
+        </div>
+
+        <div class="relative mt-14 grid gap-5 lg:grid-cols-2 lg:gap-8">
+          <div class="vs-badge" aria-hidden="true">VS</div>
+
+          <div class="reveal rounded-[2rem] border border-white/10 bg-white/[0.02] p-7 sm:p-10">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-400 ring-1 ring-red-500/20" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </span>
+              <h3 class="font-display text-xl font-bold text-slate-200">Ohne KI-Automatisierung <span class="font-medium text-slate-500">(manuell)</span></h3>
+            </div>
+            <ul class="mt-8 space-y-6">
+              <li class="vs-row">
+                <p class="vs-num text-slate-300">2–3 Std.</p>
+                <p class="text-sm text-slate-400"><strong class="text-slate-300">pro Tag</strong> für das Sichten von Posteingang, Rechnungen und Kontoauszügen</p>
+              </li>
+              <li class="vs-row">
+                <p class="vs-num text-slate-300">Nach 17 Uhr</p>
+                <p class="text-sm text-slate-400"><strong class="text-slate-300">Anfragen bleiben liegen</strong> – abends und am Wochenende geht der Kunde zur Konkurrenz</p>
+              </li>
+              <li class="vs-row">
+                <p class="vs-num text-slate-300">Copy &amp; Paste</p>
+                <p class="text-sm text-slate-400"><strong class="text-slate-300">Manuelles Übertragen</strong> von Beträgen und Kundendaten – Tippfehler inklusive</p>
+              </li>
+              <li class="vs-row">
+                <p class="vs-num text-slate-300">€ × Nutzer</p>
+                <p class="text-sm text-slate-400"><strong class="text-slate-300">Teure Abos</strong> pro Mitarbeiter – die Kosten wachsen mit jedem neuen Arbeitsplatz</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal relative overflow-hidden rounded-[2rem] border border-emerald-500/30 bg-gradient-to-br from-emerald-500/[0.12] via-ink-900 to-electric-500/[0.10] p-7 shadow-2xl shadow-emerald-500/10 sm:p-10" style="--d:120ms">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-ink-950" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <h3 class="font-display text-xl font-bold text-white">Mit Ihrem digitalen Assistenten</h3>
+            </div>
+            <ul class="mt-8 space-y-6">
+              <li class="vs-row">
+                <p class="vs-num text-emerald-400">10 Sek.</p>
+                <p class="text-sm text-slate-300"><strong class="text-white">Antwort an Kunden – 24/7</strong>, auch nachts, am Wochenende und an Feiertagen</p>
+              </li>
+              <li class="vs-row">
+                <p class="vs-num text-emerald-400">Automatisch</p>
+                <p class="text-sm text-slate-300"><strong class="text-white">PDFs &amp; Kontoauszüge</strong> werden ausgelesen, zugeordnet und sauber abgelegt</p>
+              </li>
+              <li class="vs-row">
+                <p class="vs-num text-emerald-400">DIN 5008</p>
+                <p class="text-sm text-slate-300"><strong class="text-white">Fertige Geschäftsbriefe</strong> zur Freigabe – formal korrekt, im Ton Ihres Hauses</p>
+              </li>
+              <li class="vs-row">
+                <p class="vs-num text-emerald-400">~5 €/Mon.</p>
+                <p class="text-sm text-slate-300"><strong class="text-white">100 % Ihr Eigentum</strong> – eigener Server in Deutschland, keine Nutzerlizenzen</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LÖSUNGEN ============ -->
+    <section id="loesungen" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Unsere Lösungen</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Routine raus. Fokus rein.</h2>
+          <p class="reveal mt-5 text-lg text-slate-400">Wir automatisieren genau die Aufgaben, die in Ihrem Büro täglich Zeit fressen – zugeschnitten auf Ihre Prozesse, nicht umgekehrt.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2">
+          <article class="reveal glass glass-hover rounded-3xl p-7 sm:p-8">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">Automatische E-Mail- &amp; Anfragenbearbeitung (24/7)</h3>
+            <p class="mt-3 leading-relaxed text-slate-400">Eingehende Mails werden erkannt, priorisiert und beantwortet – Standardfragen vollautomatisch, komplexe Fälle als fertiger Entwurf zur Freigabe.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Outlook / Gmail / IMAP</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Ticket-Routing</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Antwortentwürfe</li>
+            </ul>
+          </article>
+
+          <article class="reveal glass glass-hover rounded-3xl p-7 sm:p-8" style="--d:80ms">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-500/15 text-electric-400 ring-1 ring-electric-500/30">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">Intelligente Dokumenten- &amp; Belegverarbeitung (PDF / Foto)</h3>
+            <p class="mt-3 leading-relaxed text-slate-400">Rechnungen, Kontoauszüge und Lieferscheine – ob PDF oder Handyfoto – werden ausgelesen, geprüft, benannt und strukturiert abgelegt.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">OCR &amp; Datenextraktion</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">DATEV-Export</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">GoBD-gerechte Ablage</li>
+            </ul>
+          </article>
+
+          <article class="reveal glass glass-hover rounded-3xl p-7 sm:p-8">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">KI-Gestützte Behörden- &amp; Geschäftskorrespondenz (DIN 5008)</h3>
+            <p class="mt-3 leading-relaxed text-slate-400">Schreiben an Finanzamt, Jobcenter, Lieferanten oder Kunden – formal korrekt nach DIN 5008, im Ton Ihres Hauses und mit allen relevanten Fristen.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Widersprüche &amp; Anträge</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Mahnwesen</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Briefvorlagen</li>
+            </ul>
+          </article>
+
+          <article class="reveal glass glass-hover rounded-3xl p-7 sm:p-8" style="--d:80ms">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-500/15 text-electric-400 ring-1 ring-electric-500/30">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">Gesprächs-Transkription &amp; CRM-Zusammenfassungen</h3>
+            <p class="mt-3 leading-relaxed text-slate-400">Telefonate und Meetings werden transkribiert, zusammengefasst und mit To-dos direkt im CRM hinterlegt – kein Abtippen, kein Vergessen.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Teams / Zoom / Telefon</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Aufgaben &amp; Follow-ups</li>
+              <li class="rounded-full bg-white/5 px-3 py-1 text-slate-300">HubSpot · Pipedrive</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECHNER ============ -->
+    <section id="rechner" class="relative py-20 sm:py-28">
+      <div class="glow left-[-8rem] top-10 h-80 w-80 bg-emerald-500/10" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal glass overflow-hidden rounded-[2rem]">
+          <div class="grid lg:grid-cols-2">
+            <div class="p-7 sm:p-10 lg:p-14">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Ersparnis-Rechner</p>
+              <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Was kostet Sie die Routine wirklich?</h2>
+              <p class="mt-4 text-slate-400">Schieben Sie den Regler und sehen Sie, wie viel Zeit und Geld Ihr Unternehmen pro Jahr zurückgewinnen kann.</p>
+
+              <div class="mt-10">
+                <div class="flex items-end justify-between gap-4">
+                  <label for="hours" class="font-medium text-white">Wie viele Stunden Routine pro Woche verbringt Ihr Büro?</label>
+                  <p class="shrink-0 font-display text-3xl font-extrabold text-white"><span id="hours-value">15</span><span class="ml-1 text-base font-semibold text-slate-400">Std.</span></p>
+                </div>
+                <input id="hours" type="range" min="1" max="60" step="1" value="15" class="range mt-6">
+                <div class="mt-2 flex justify-between text-xs text-slate-500" aria-hidden="true"><span>1 Std.</span><span>30 Std.</span><span>60 Std.</span></div>
+              </div>
+
+              <p class="mt-8 text-xs leading-relaxed text-slate-500">Annahmen: ca. 75 % der Routine sind automatisierbar, 46 Arbeitswochen/Jahr, interner Stundensatz 35 €/Std. Unverbindliche Beispielrechnung – Ihr individuelles Potenzial ermitteln wir im Erstgespräch.</p>
+            </div>
+
+            <div class="relative border-t border-white/10 bg-gradient-to-br from-emerald-500/10 via-transparent to-electric-500/10 p-7 sm:p-10 lg:border-l lg:border-t-0 lg:p-14" aria-live="polite">
+              <dl class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl border border-white/10 bg-ink-950/50 p-5">
+                  <dt class="text-sm text-slate-400">Gesparte Stunden / Woche</dt>
+                  <dd id="saved-week" class="mt-2 font-display text-3xl font-extrabold text-white">0</dd>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-ink-950/50 p-5">
+                  <dt class="text-sm text-slate-400">Entspricht Arbeitstagen / Jahr</dt>
+                  <dd id="saved-days" class="mt-2 font-display text-3xl font-extrabold text-white">0</dd>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-ink-950/50 p-5 sm:col-span-2">
+                  <dt class="text-sm text-slate-400">Gesparte Stunden / Jahr</dt>
+                  <dd id="saved-year" class="mt-2 font-display text-4xl font-extrabold text-electric-400">0</dd>
+                </div>
+                <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 sm:col-span-2">
+                  <dt class="text-sm font-medium text-emerald-300">Ihr Einsparpotenzial pro Jahr</dt>
+                  <dd id="eur-year" class="mt-2 font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl">0 €</dd>
+                </div>
+              </dl>
+              <a href="#kontakt" class="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-white px-6 py-4 font-semibold text-ink-950 transition hover:bg-emerald-100">Potenzial im Erstgespräch prüfen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRAXIS-CASES ============ -->
+    <section id="cases" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Praxis-Beispiele</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Echte Projekte. Messbare Ergebnisse.</h2>
+          <p class="reveal mt-5 text-lg text-slate-400">Zwei Lösungen aus unserem Portfolio – vom Problem bis zur Zahl.</p>
+        </div>
+
+        <div class="mt-14 space-y-8">
+          <!-- Case 1 -->
+          <article class="reveal glass overflow-hidden rounded-[2rem]">
+            <header class="flex flex-col gap-4 border-b border-white/10 p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">Case 01</span>
+                  <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Büro &amp; Finanzen</span>
+                  <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Dokumenten-KI</span>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">Digitaler Büro- &amp; Finanz-Assistent (Dokumenten-KI)</h3>
+              </div>
+              <a href="#top" data-demo="buero" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white transition hover:border-emerald-500/50 hover:bg-emerald-500/10 md:self-auto">▶ In der Live-Demo ansehen</a>
+            </header>
+            <div class="case-flow">
+              <div class="case-step">
+                <p class="case-label"><span class="case-dot bg-red-400"></span>Ausgangslage</p>
+                <p class="mt-3 leading-relaxed text-slate-400">Rechnungen, Kontoauszüge und Erstattungen wurden von Hand gesichtet, abgeglichen und beantwortet. Das kostete jede Woche Stunden, Fehler schlichen sich ein und Fristen gingen unter.</p>
+              </div>
+              <div class="case-step">
+                <p class="case-label"><span class="case-dot bg-electric-400"></span>Lösung</p>
+                <ul class="mt-3 space-y-2.5 text-sm text-slate-300">
+                  <li class="flex gap-2.5"><span class="text-electric-400" aria-hidden="true">→</span>Automatische Analyse von Rechnungen &amp; Kontoauszügen (PDF / Foto)</li>
+                  <li class="flex gap-2.5"><span class="text-electric-400" aria-hidden="true">→</span>Verrechnung von Erstattungen und offenen Posten</li>
+                  <li class="flex gap-2.5"><span class="text-electric-400" aria-hidden="true">→</span>Generierung formaler Briefe nach DIN 5008 – zur Freigabe</li>
+                </ul>
+              </div>
+              <div class="case-step case-result">
+                <p class="case-label"><span class="case-dot bg-emerald-400"></span>Messbares Ergebnis</p>
+                <dl class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl bg-ink-950/60 p-4"><dt class="sr-only">Zeitersparnis</dt><dd class="font-display text-3xl font-extrabold text-emerald-400">&gt; 80 %</dd><dd class="mt-1 text-xs text-slate-400">Zeitersparnis</dd></div>
+                  <div class="rounded-2xl bg-ink-950/60 p-4"><dt class="sr-only">Betriebskosten</dt><dd class="font-display text-3xl font-extrabold text-electric-400">&lt; 5 €</dd><dd class="mt-1 text-xs text-slate-400">Betriebskosten / Monat</dd></div>
+                </dl>
+                <p class="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] p-3 text-xs leading-relaxed text-emerald-100/90"><strong class="text-emerald-300">ROI-Rechenbeispiel:</strong> 10 Std. Belegarbeit/Woche × 80 % × 35 € = <strong class="text-white">280 € Einsparung pro Woche</strong> – bei unter 5 € Betriebskosten im Monat.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="reveal glass overflow-hidden rounded-[2rem]">
+            <header class="flex flex-col gap-4 border-b border-white/10 p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span class="rounded-full bg-electric-500/15 px-3 py-1 text-electric-400">Case 02</span>
+                  <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Handel &amp; Einkauf</span>
+                  <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">🇩🇪 / 🇳🇱</span>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">Automatisierter Markt-Scanner &amp; Verhandlungs-Assistent (DE / NL)</h3>
+              </div>
+            </header>
+            <div class="case-flow">
+              <div class="case-step">
+                <p class="case-label"><span class="case-dot bg-red-400"></span>Ausgangslage</p>
+                <p class="mt-3 leading-relaxed text-slate-400">Attraktive Angebote auf Marktplätzen in Deutschland und den Niederlanden waren oft nach kurzer Zeit vergeben. Manuelles Suchen, Kalkulieren und Verhandeln in zwei Sprachen kostete Zeit – und Abschlüsse.</p>
+              </div>
+              <div class="case-step">
+                <p class="case-label"><span class="case-dot bg-electric-400"></span>Lösung</p>
+                <ul class="mt-3 space-y-2.5 text-sm text-slate-300">
+                  <li class="flex gap-2.5"><span class="text-electric-400" aria-hidden="true">→</span>24/7-Monitoring relevanter Plattformen</li>
+                  <li class="flex gap-2.5"><span class="text-electric-400" aria-hidden="true">→</span>Automatische Margenberechnung &amp; Routenplanung</li>
+                  <li class="flex gap-2.5"><span class="text-electric-400" aria-hidden="true">→</span>Zweisprachige Verhandlungsführung (Deutsch / Niederländisch)</li>
+                </ul>
+              </div>
+              <div class="case-step case-result">
+                <p class="case-label"><span class="case-dot bg-emerald-400"></span>Messbares Ergebnis</p>
+                <dl class="mt-4 grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl bg-ink-950/60 p-4"><dt class="sr-only">Abschlussquote</dt><dd class="font-display text-3xl font-extrabold text-electric-400">3x</dd><dd class="mt-1 text-xs text-slate-400">schnellere Abschlussquote</dd></div>
+                  <div class="rounded-2xl bg-ink-950/60 p-4"><dt class="sr-only">Überwachung</dt><dd class="font-display text-3xl font-extrabold text-emerald-400">24/7</dd><dd class="mt-1 text-xs text-slate-400">Marktüberwachung, 2 Sprachen</dd></div>
+                </dl>
+                <p class="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] p-3 text-xs leading-relaxed text-emerald-100/90"><strong class="text-emerald-300">Wirkung:</strong> Erstkontakt mit dem Verkäufer, sobald ein passendes Angebot erscheint – mit fertiger Margenkalkulation, auch nachts und am Wochenende.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VORTEILE ============ -->
+    <section id="vorteile" class="relative py-20 sm:py-28">
+      <div class="glow right-[-6rem] top-20 h-96 w-96 bg-electric-500/10" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Vorteile</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Warum Unternehmen in Bremen uns wählen</h2>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal glass glass-hover rounded-3xl p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">100 % DSGVO-Konformität (Hetzner DE)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Ihre Daten bleiben in deutschen Rechenzentren. Inklusive Auftragsverarbeitungsvertrag (AVV).</p>
+          </div>
+          <div class="reveal glass glass-hover rounded-3xl p-7" style="--d:80ms">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-500/15 text-electric-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5M7.5 11h5M7.5 13.5h5"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">Keine Lizenz-Abos pro Nutzer</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Einmalige Entwicklung, minimale Betriebskosten. Die Lösung gehört Ihnen – egal wie viele Mitarbeitende sie nutzen.</p>
+          </div>
+          <div class="reveal glass glass-hover rounded-3xl p-7" style="--d:160ms">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">Einsatzbereit in 3–5 Tagen</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Keine monatelangen IT-Projekte. Schlanke Umsetzung, schneller Nutzen im Tagesgeschäft.</p>
+          </div>
+          <div class="reveal glass glass-hover rounded-3xl p-7" style="--d:240ms">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-electric-500/15 text-electric-400">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">Persönlicher Ansprechpartner in Bremen (DE / RU)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Kein Callcenter, kein Ticketsystem. Ein fester Kontakt vor Ort – auf Deutsch oder Russisch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABLAUF ============ -->
+    <section id="ablauf" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Ablauf</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">In 4 Schritten zur Automatisierung</h2>
+          <p class="reveal mt-5 text-lg text-slate-400">Transparent, planbar und ohne Risiko für Ihr Tagesgeschäft.</p>
+        </div>
+
+        <div class="relative mt-16">
+        <div class="pointer-events-none absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/40 to-electric-500/0 lg:block" aria-hidden="true"></div>
+        <ol class="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <li class="reveal relative">
+            <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-500/40 bg-ink-950 font-display text-2xl font-extrabold text-emerald-400 shadow-lg shadow-emerald-500/10">1</div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">15-Min. Analyse</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Kostenloses Gespräch: Wir identifizieren Ihre größten Zeitfresser und das Automatisierungspotenzial.</p>
+          </li>
+          <li class="reveal relative" style="--d:100ms">
+            <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-500/40 bg-ink-950 font-display text-2xl font-extrabold text-emerald-400 shadow-lg shadow-emerald-500/10">2</div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">Prototyp in 48 Std.</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Sie testen einen funktionierenden Prototyp mit Ihren echten Abläufen – bevor Sie sich festlegen.</p>
+          </li>
+          <li class="reveal relative" style="--d:200ms">
+            <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-electric-500/40 bg-ink-950 font-display text-2xl font-extrabold text-electric-400 shadow-lg shadow-electric-500/10">3</div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">DSGVO-Setup auf Ihrem Server</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Installation auf Ihrem eigenen Server oder bei Hetzner in Deutschland – inklusive Dokumentation und AVV.</p>
+          </li>
+          <li class="reveal relative" style="--d:300ms">
+            <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-electric-500/40 bg-ink-950 font-display text-2xl font-extrabold text-electric-400 shadow-lg shadow-electric-500/10">4</div>
+            <h3 class="mt-6 font-display text-xl font-bold text-white">Optionaler Support</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">Wartung, Anpassungen und Erweiterungen nach Bedarf – ohne Pflicht-Abo und ohne lange Vertragsbindung.</p>
+          </li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="relative py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <div class="text-center">
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">FAQ</p>
+          <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Häufige Fragen</h2>
+          <p class="reveal mt-5 text-lg text-slate-400">Ehrliche Antworten auf das, was Unternehmer in Deutschland vor dem Start wissen wollen.</p>
+        </div>
+
+        <div class="mt-12 space-y-3">
+          <details class="faq reveal glass rounded-2xl" open>
+            <summary>Sind unsere Kundendaten wirklich 100 % DSGVO-konform geschützt?</summary>
+            <div class="faq-body">
+              <p>Ja. Ihr Assistent läuft auf einem eigenen Server bei <strong>Hetzner in Deutschland</strong> – auf Wunsch auch auf Ihrer bestehenden Infrastruktur. Sie erhalten einen <strong>Auftragsverarbeitungsvertrag (AVV)</strong> und eine Dokumentation der Datenflüsse. Ihre Daten werden <strong>nicht zum Training von KI-Modellen</strong> verwendet.</p>
+            </div>
+          </details>
+          <details class="faq reveal glass rounded-2xl" style="--d:60ms">
+            <summary>Was passiert, wenn die KI einen Fehler macht?</summary>
+            <div class="faq-body">
+              <p>Dafür gibt es das <strong>Human-in-the-Loop-Prinzip</strong>: Kritische E-Mails, Briefe oder Zahlungen gehen nie ungeprüft raus. Sie erhalten einen fertigen Entwurf und entscheiden per <strong>Freigabe-Button</strong>. Routineantworten können Sie – wenn gewünscht – schrittweise vollautomatisch freischalten.</p>
+            </div>
+          </details>
+          <details class="faq reveal glass rounded-2xl" style="--d:120ms">
+            <summary>Brauchen unsere Mitarbeiter IT-Kenntnisse?</summary>
+            <div class="faq-body">
+              <p>Nein. Die Bedienung erfolgt über Werkzeuge, die Ihr Team bereits nutzt: <strong>Telegram, WhatsApp oder E-Mail</strong>. Kein neues Programm, keine Schulungstage – eine kurze Einweisung von 15 Minuten genügt.</p>
+            </div>
+          </details>
+          <details class="faq reveal glass rounded-2xl" style="--d:180ms">
+            <summary>Welche laufenden Kosten entstehen nach der Einrichtung?</summary>
+            <div class="faq-body">
+              <p>Nur die reinen <strong>Server- und API-Verbrauchskosten von ca. 5–25 € pro Monat</strong>, abhängig vom Volumen. Keine teuren Pro-Platz-Lizenzen, kein Pflicht-Abo. Support und Erweiterungen buchen Sie nur, wenn Sie sie brauchen.</p>
+            </div>
+          </details>
+          <details class="faq reveal glass rounded-2xl" style="--d:240ms">
+            <summary>Funktioniert das mit unserer bestehenden Software?</summary>
+            <div class="faq-body">
+              <p>In den allermeisten Fällen ja: E-Mail-Postfächer (Outlook, Gmail, IMAP), DATEV-Exporte, gängige CRMs, Cloud-Speicher und Kalender lassen sich anbinden. Was im Detail möglich ist, klären wir im kostenlosen 15-Minuten-Gespräch.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section id="kontakt" class="relative py-20 sm:py-28">
+      <div class="glow bottom-0 left-1/2 h-96 w-[40rem] -translate-x-1/2 bg-emerald-500/10" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="grid gap-10 lg:grid-cols-5 lg:gap-16">
+          <div class="lg:col-span-2">
+            <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Kontakt</p>
+            <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Kostenloses Erstgespräch sichern</h2>
+            <p class="reveal mt-5 text-lg text-slate-400">15 Minuten, unverbindlich, auf Deutsch oder Russisch. Sie erfahren konkret, welche Aufgaben sich in Ihrem Unternehmen automatisieren lassen – und was es kostet.</p>
+            <ol class="reveal mt-8 space-y-5">
+              <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 font-display font-bold text-emerald-400">1</span><p class="text-slate-300"><strong class="text-white">Rückmeldung innerhalb von 24 Std.</strong><br><span class="text-sm text-slate-400">werktags, persönlich – kein Callcenter</span></p></li>
+              <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 font-display font-bold text-emerald-400">2</span><p class="text-slate-300"><strong class="text-white">15-Min.-Gespräch</strong><br><span class="text-sm text-slate-400">vor Ort in Bremen oder per Video-Call, auf Deutsch oder Russisch</span></p></li>
+              <li class="flex gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 font-display font-bold text-emerald-400">3</span><p class="text-slate-300"><strong class="text-white">Prototyp in 48 Std.</strong><br><span class="text-sm text-slate-400">mit Ihren echten Abläufen – erst dann entscheiden Sie</span></p></li>
+            </ol>
+            <p class="reveal mt-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-slate-400">🔒 Vertraulich – auf Wunsch mit NDA</p>
+          </div>
+
+          <div class="reveal lg:col-span-3">
+            <form id="contact-form" class="glass rounded-[2rem] p-6 sm:p-10" novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="f-name" class="mb-2 block text-sm font-medium text-white">Name <span class="text-emerald-400">*</span></label>
+                  <input id="f-name" name="name" type="text" class="field" autocomplete="name" placeholder="Max Mustermann" required>
+                </div>
+                <div>
+                  <label for="f-company" class="mb-2 block text-sm font-medium text-white">Unternehmen</label>
+                  <input id="f-company" name="company" type="text" class="field" autocomplete="organization" placeholder="Muster GmbH">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="f-contact" class="mb-2 block text-sm font-medium text-white">E-Mail / Telefon <span class="text-emerald-400">*</span></label>
+                  <input id="f-contact" name="contact" type="text" class="field" autocomplete="email" inputmode="email" placeholder="name@firma.de oder 0421 …" required>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="f-task" class="mb-2 block text-sm font-medium text-white">Welche Aufgabe möchten Sie automatisieren? <span class="text-emerald-400">*</span></label>
+                  <textarea id="f-task" name="task" rows="5" class="field resize-y" placeholder="z. B. Wir bearbeiten täglich 40 Kundenanfragen per E-Mail und erfassen Eingangsrechnungen manuell …" required></textarea>
+                </div>
+
+                <!-- Honeypot (für Menschen unsichtbar) -->
+                <div class="hidden" aria-hidden="true">
+                  <label for="f-website">Website</label>
+                  <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-400">
+                    <input id="f-consent" name="consent" type="checkbox" class="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-slate-600 bg-ink-900 accent-emerald-500" required>
+                    <span>Ich habe die <a href="datenschutz.html" class="font-medium text-emerald-400 underline underline-offset-2 hover:text-emerald-300">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. <span class="text-emerald-400">*</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-7 py-4 text-base font-semibold text-ink-950 shadow-xl shadow-emerald-500/20 transition hover:bg-emerald-400 disabled:cursor-wait disabled:opacity-60">
+                Erstgespräch anfragen
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+              </button>
+              <div id="form-status" role="status" aria-live="polite" hidden></div>
+              <p class="mt-4 text-center text-xs text-slate-500">* Pflichtfelder · Ihre Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky-CTA (blendet sich am Kontaktformular aus) -->
+  <div id="sticky-cta" class="sticky-cta lg:hidden" aria-hidden="true">
+    <a href="#kontakt" tabindex="-1" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 font-semibold text-ink-950 shadow-xl shadow-black/40">Kostenloses Erstgespräch (15 Min.)</a>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-white/10 bg-ink-950">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <a href="#top" class="flex items-center gap-2.5 font-display text-lg font-bold text-white">
+          <img src="assets/img/favicon.svg" alt="" width="28" height="28" class="h-7 w-7">
+          [BRAND_NAME] <span class="text-emerald-400">•</span> <span class="font-semibold text-slate-400">Bremen</span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm text-slate-500">KI-Automatisierung &amp; digitale Assistenten für Unternehmen in Bremen und Umgebung.</p>
+      </div>
+      <nav aria-label="Rechtliches" class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href="impressum.html" class="text-slate-400 transition hover:text-white">Impressum</a>
+        <a href="datenschutz.html" class="text-slate-400 transition hover:text-white">Datenschutzerklärung</a>
+        <a href="#kontakt" class="text-slate-400 transition hover:text-white">Kontakt</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/5">
+      <p class="mx-auto max-w-7xl px-5 py-6 text-xs text-slate-600 sm:px-8">© <span data-year>2026</span> [BRAND_NAME] · Bremen · Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

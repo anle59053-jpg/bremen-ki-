@@ -1,0 +1,64 @@
+# CLAUDE.md – landing_bremen
+
+Statischer B2B-Landing-Page / Portfolio für eine Agentur für KI-Automatisierung in Bremen.
+Sprache der Website: **Deutsch** (Geschäftsdeutsch, Sie-Form). Die Doku für den Betreiber (README) ist auf Russisch.
+
+## Stack
+- Reines HTML5, kein Build-Schritt, kein Node/npm im Projekt.
+- Tailwind CSS über Play-CDN (`https://cdn.tailwindcss.com`), Theme in `assets/js/tailwind-config.js`
+  (muss **nach** dem CDN-Script geladen werden).
+- Schriften: Inter + Plus Jakarta Sans über **Bunny Fonts** (EU, DSGVO-freundlich). Kein Google Fonts verwenden.
+- Vanilla JS (`assets/js/main.js`), kein Framework.
+- Hosting: GitHub Pages (`.nojekyll` vorhanden, alle Pfade relativ).
+
+## Struktur
+```
+index.html              Startseite, Reihenfolge der Sektionen:
+                        Navbar → Hero mit Live-Demo (#top) → Vorher/Nachher (#vergleich) → Lösungen (#loesungen)
+                        → Ersparnis-Rechner (#rechner) → Praxis-Cases (#cases) → Vorteile (#vorteile)
+                        → Ablauf (#ablauf) → FAQ (#faq) → Kontakt (#kontakt) → Mobile Sticky-CTA → Footer
+impressum.html          Impressum nach § 5 DDG (Platzhalter in <span class="ph">[…]</span>)
+datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind CDN, Telegram)
+assets/css/styles.css   Ergänzende Styles: .glass, .reveal, .range, .field, .legal, Navbar-Scrollzustand;
+                        ab Block "v2": .phone/.chat/.msg-* (Demo), .vs-* (Vergleich), .case-* (Cases), .faq, .sticky-cta
+assets/js/tailwind-config.js  Farben (ink-950 #0B1120, ink-900 #0F172A, emerald-500 #10B981, electric-500 #3B82F6), Fonts
+assets/js/main.js       CONFIG oben (Telegram-Token, Chat-ID, Proxy, Fallback-Mail, Rechner-Parameter);
+                        Navbar/Mobile-Menü, IntersectionObserver-Reveal, Rechner, Formular-Handler;
+                        danach Live-Demo (SCENARIOS-Objekt) und Mobile Sticky-CTA
+assets/img/favicon.svg  Logo-Platzhalter / Favicon
+README.md               Anleitung (RU) für GitHub Pages
+```
+
+## Konventionen
+- Scroll-Animation: Element bekommt Klasse `reveal`, optional Verzögerung per `style="--d:120ms"`.
+  Ausblenden greift nur bei `html.js` (wird im `<head>` gesetzt) → ohne JS bleibt alles sichtbar.
+  `prefers-reduced-motion` wird respektiert.
+- Glass-Cards: `glass` (+ `glass-hover` für Hover-Lift).
+- Platzhalter: `[BRAND_NAME]` überall global ersetzen; Rechtstexte enthalten `[…]` in `.ph`-Spans.
+- Rechner: Formel `Stunden/Woche × AUTOMATION_SHARE (0,75) × WORK_WEEKS (46)`, Euro = × `HOURLY_RATE` (35 €).
+  Bei Änderung der Parameter den Annahmen-Text in `#rechner` in `index.html` mit anpassen.
+- Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.
+  Telegram-Aufruf nutzt `URLSearchParams` (kein CORS-Preflight). Nutzereingaben werden HTML-escaped.
+  Ändert sich der Zustellweg, Abschnitt 5 in `datenschutz.html` anpassen.
+
+## Live-Demo im Hero (Smartphone-Chat)
+- Szenarien sind Daten im Objekt `SCENARIOS` in `main.js` (`buero`, `immo`). Jeder Schritt:
+  `{ type: 'sys' | 'user' | 'bot', wait, typing, time, wide, html }`. `bot` mit `typing` zeigt vorher die Tipp-Animation.
+- Klickbare Buttons im Chat: `data-action="<name>"` → Folge-Schritte aus `SCENARIOS[x].actions[name](button)`.
+  Nach dem Klick werden die Entscheidungs-Buttons derselben Nachricht gesperrt (Ausnahme `form`).
+- Tabs: `.demo-tab[data-scenario]` (role=tab, Pfeiltasten). Links mit `data-demo="buero"` starten ein Szenario.
+- Start erst, wenn der Chat sichtbar ist; bei `prefers-reduced-motion` ohne Verzögerung.
+- Alle Daten in der Demo sind fiktive Beispiele (Nordlicht Energie GmbH, Muster GmbH, „Julia Meyer“). Keine echten Kundendaten verwenden.
+- Rechtlicher Ton: Human-in-the-Loop sichtbar halten (Freigabe-Button vor kritischen Aktionen).
+
+## Inhaltliche Regeln
+- Seriöser B2B-Stil: keine Countdown-Timer, keine künstliche Verknappung, keine Fake-Bewertungen.
+- Case-Kennzahlen nur aus echten Projekten. Abgeleitete Werte immer als „Rechenbeispiel“ kennzeichnen.
+- FAQ: natives `<details>`; Fragen zusätzlich als FAQPage-JSON-LD im `<head>`. Bei Änderungen beides pflegen.
+
+## Prüfen
+```bash
+npx -y html-validate@9 *.html      # HTML-Validierung (aktuell 0 Fehler)
+node --check assets/js/main.js
+python3 -m http.server 8000        # lokal ansehen: http://localhost:8000
+```
