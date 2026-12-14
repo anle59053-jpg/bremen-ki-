@@ -17,7 +17,7 @@
 const CONFIG = {
   TELEGRAM_BOT_TOKEN: '',          // z. B. '1234567890:AAH...'
   CHAT_ID: '',                     // z. B. '123456789'
-  PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {name, company, contact, topic, callback, task, page}
+  PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {industry, size, tasks, hours, estimate, name, company, contact, callback, task, page}
   FALLBACK_EMAIL: 'info@ag-ki.de',
   HOURLY_RATE: 35,                 // € pro Stunde (Rechner)
   AUTOMATION_SHARE: 0.75,          // Anteil der Routine, der realistisch automatisierbar ist
@@ -103,11 +103,19 @@ document.addEventListener('DOMContentLoaded', () => {
     update();
   }
 
-  /* ---------- Kontaktformular ---------- */
+  /* ---------- Kontaktformular = Automatisierungs-Check in 3 Schritten ----------
+   * Ohne JS: alle Schritte sichtbar, Absenden per mailto (action im <form>).
+   * Mit JS: Schritt für Schritt, Validierung pro Schritt, Zustellung Proxy > Telegram > mailto. */
   const form = document.getElementById('contact-form');
   if (!form) return;
   const status = document.getElementById('form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const steps = [...form.querySelectorAll('.check-step')];
+  const stepNum = document.getElementById('step-num');
+  const stepBar = document.getElementById('step-bar');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const f = n => form.elements.namedItem(n);
+  let step = 1;
 
   const showStatus = (type, html) => {
     status.className = 'mt-4 rounded-xl px-4 py-3 text-sm ' + (type === 'ok'
@@ -119,23 +127,96 @@ document.addEventListener('DOMContentLoaded', () => {
     status.hidden = false;
   };
 
+  // Stunden-Regler im Formular: übernimmt den Wert aus dem Rechner, solange er nicht selbst bewegt wurde
+  const hours = f('hours'), hoursOut = document.getElementById('f-hours-out'), estH = document.getElementById('f-estimate-h');
+  const fmtHours = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+  let hoursTouched = false;
+  const paintHours = () => {
+    if (!hours) return;
+    const h = Number(hours.value);
+    hours.style.setProperty('--p', ((h - hours.min) / (hours.max - hours.min)) * 100 + '%');
+    hours.setAttribute('aria-valuetext', h + ' Stunden pro Woche');
+    hoursOut.textContent = h;
+    estH.textContent = fmtHours.format(h * CONFIG.AUTOMATION_SHARE * CONFIG.WORK_WEEKS) + ' Std.';
+  };
+  const syncFromCalculator = () => {
+    if (hours && range && !hoursTouched) { hours.value = range.value; paintHours(); }
+  };
+  if (hours) {
+    hours.addEventListener('input', () => { hoursTouched = true; paintHours(); });
+    range?.addEventListener('input', syncFromCalculator);
+    syncFromCalculator(); paintHours();
+  }
+
+  // Validierung pro Schritt – Radio/Checkbox-Gruppen werden als Gruppe geprüft
+  const checkStep = n => {
+    const el = steps[n - 1];
+    if (n === 1 && !form.querySelector('input[name="industry"]:checked'))
+      return { ok: false, focus: el.querySelector('input[name="industry"]'), msg: 'Bitte wählen Sie Ihre Branche.' };
+    if (n === 2 && !form.querySelector('input[name="tasks[]"]:checked'))
+      return { ok: false, focus: el.querySelector('input[name="tasks[]"]'), msg: 'Bitte wählen Sie mindestens eine Aufgabe.' };
+    if (n === 3) {
+      let first = null;
+      el.querySelectorAll('input[required], textarea[required]').forEach(i => {
+        const ok = i.type === 'checkbox' ? i.checked : i.value.trim().length > 0;
+        i.setAttribute('aria-invalid', String(!ok));
+        if (!ok && !first) first = i;
+      });
+      if (first) return { ok: false, focus: first, msg: 'Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Datenschutzerklärung.' };
+    }
+    return { ok: true };
+  };
+
+  const goTo = (n, { focus = true } = {}) => {
+    step = Math.min(3, Math.max(1, n));
+    form.dataset.step = String(step);
+    steps.forEach((el, i) => el.classList.toggle('is-active', i === step - 1));
+    stepNum.textContent = step;
+    stepBar.style.width = (step / 3 * 100).toFixed(2) + '%';
+    status.hidden = true;
+    if (!focus) return;
+    // Formularanfang sichtbar halten (v. a. auf dem Handy), dann Fokus auf die Schritt-Überschrift
+    const top = form.getBoundingClientRect().top;
+    if (top < 80 || top > window.innerHeight * 0.6)
+      window.scrollTo({ top: window.scrollY + top - 96, behavior: reduceMotion ? 'auto' : 'smooth' });
+    steps[step - 1].querySelector('legend')?.focus({ preventScroll: true });
+  };
+
+  const next = () => {
+    const r = checkStep(step);
+    if (!r.ok) { showStatus('error', r.msg); r.focus?.focus(); return; }
+    goTo(step + 1);
+  };
+  form.querySelector('[data-next]')?.addEventListener('click', next);
+  form.querySelector('[data-prev]')?.addEventListener('click', () => goTo(step - 1));
+  form.addEventListener('change', e => {
+    if (e.target.name === 'industry' || e.target.name === 'tasks[]') status.hidden = true;
+  });
+
+  const MAILTO_TASK_MAX = 1200;   // mailto-URLs werden je nach Client ab ~2000 Zeichen abgeschnitten
   const buildMailto = d => {
-    const subject = `Anfrage Erstgespräch – ${d.company || d.name}`;
-    const body = `Name: ${d.name}\nUnternehmen: ${d.company || '–'}\nKontakt: ${d.contact}\nAnliegen: ${d.topic || '–'}\nRückruf: ${d.callback || '–'}\n\nAufgabe:\n${d.task}`;
+    const subject = `Automatisierungs-Check – ${d.company || d.name}`;
+    const task = d.task.length > MAILTO_TASK_MAX ? d.task.slice(0, MAILTO_TASK_MAX) + ' … (gekürzt)' : d.task;
+    const body =
+      `Name: ${d.name}\nUnternehmen: ${d.company || '–'}\nKontakt: ${d.contact}\nRückruf: ${d.callback || '–'}\n\n` +
+      `Branche: ${d.industry}\nMitarbeitende: ${d.size || '–'}\nZeitfresser: ${d.tasks}\n` +
+      `Aufwand: ${d.hours} Std./Woche (Rechenbeispiel: ≈ ${d.estimate} Std./Jahr automatisierbar)\n\nDetails:\n${task || '–'}`;
     return `mailto:${CONFIG.FALLBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const sendTelegram = async d => {
     const text =
-      `🆕 <b>Neue Anfrage über die Website</b>\n\n` +
+      `🆕 <b>Neuer Automatisierungs-Check</b>\n\n` +
       `👤 <b>Name:</b> ${escapeHtml(d.name)}\n` +
       `🏢 <b>Unternehmen:</b> ${escapeHtml(d.company || '–')}\n` +
       `📬 <b>Kontakt:</b> ${escapeHtml(d.contact)}\n` +
-      `🎯 <b>Anliegen:</b> ${escapeHtml(d.topic || '–')}\n` +
       `⏰ <b>Rückruf:</b> ${escapeHtml(d.callback || '–')}\n\n` +
-      `📝 <b>Aufgabe:</b>\n${escapeHtml(d.task)}\n\n` +
+      `🏷 <b>Branche:</b> ${escapeHtml(d.industry)}${d.size ? ` · ${escapeHtml(d.size)} Mitarbeitende` : ''}\n` +
+      `⏳ <b>Zeitfresser:</b> ${escapeHtml(d.tasks)}\n` +
+      `📊 <b>Aufwand:</b> ${escapeHtml(d.hours)} Std./Woche → ≈ ${escapeHtml(d.estimate)} Std./Jahr automatisierbar\n\n` +
+      `📝 <b>Details:</b>\n${escapeHtml(d.task || '–').slice(0, 3000)}\n\n` +
       `🌐 ${escapeHtml(location.href)}`;
     // URLSearchParams = "simple request" → kein CORS-Preflight nötig
     const body = new URLSearchParams({ chat_id: CONFIG.CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: 'true' });
@@ -152,31 +233,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!res.ok) throw new Error('Proxy-Fehler ' + res.status);
   };
 
+  let sending = false;
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;                       // Doppelklick / doppeltes Enter
+    if (step < 3) { next(); return; }          // Enter in Schritt 1–2 = „Weiter“
     status.hidden = true;
+    if (f('website') && f('website').value) return;   // Honeypot gegen Spam-Bots
 
-    // Honeypot gegen Spam-Bots
-    const f = n => form.elements.namedItem(n);
-    if (f('website') && f('website').value) return;
-
-    let valid = true;
-    form.querySelectorAll('[required]').forEach(el => {
-      const ok = el.type === 'checkbox' ? el.checked : el.value.trim().length > 0;
-      el.setAttribute('aria-invalid', String(!ok));
-      if (!ok) valid = false;
-    });
-    if (!valid) {
-      showStatus('error', 'Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Datenschutzerklärung.');
-      form.querySelector('[aria-invalid="true"]')?.focus();
-      return;
+    for (const n of [1, 2, 3]) {               // alles prüfen, ggf. zum fehlerhaften Schritt springen
+      const r = checkStep(n);
+      if (!r.ok) { if (n !== step) goTo(n, { focus: false }); showStatus('error', r.msg); r.focus?.focus(); return; }
     }
 
+    const h = Number(hours ? hours.value : 0);
     const d = {
+      industry: form.querySelector('input[name="industry"]:checked')?.value || '',
+      size: form.querySelector('input[name="size"]:checked')?.value || '',
+      tasks: [...form.querySelectorAll('input[name="tasks[]"]:checked')].map(i => i.value).join(', '),
+      hours: h,
+      estimate: fmtHours.format(h * CONFIG.AUTOMATION_SHARE * CONFIG.WORK_WEEKS),
       name: f('name').value.trim(),
       company: f('company').value.trim(),
       contact: f('contact').value.trim(),
-      topic: f('topic') ? f('topic').value : '',
       callback: f('callback') ? f('callback').value : '',
       task: f('task').value.trim()
     };
@@ -189,16 +268,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const label = submitBtn.innerHTML;
+    sending = true;
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Wird gesendet …';
     try {
       if (CONFIG.PROXY_URL) await sendProxy(d); else await sendTelegram(d);
       form.reset();
+      hoursTouched = false; syncFromCalculator(); paintHours();
+      goTo(1, { focus: false });
       showStatus('ok', '<strong>Vielen Dank!</strong> Ihre Anfrage ist eingegangen. Wir melden uns in der Regel innerhalb von 24 Stunden (werktags).');
     } catch (err) {
       console.error(err);
       showStatus('warn', `Die Übertragung hat leider nicht geklappt. <a class="underline font-semibold" href="${buildMailto(d)}">Anfrage stattdessen per E-Mail senden</a>.`);
     } finally {
+      sending = false;
       submitBtn.disabled = false;
       submitBtn.innerHTML = label;
     }

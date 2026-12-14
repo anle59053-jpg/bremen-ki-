@@ -97,6 +97,21 @@ section[id] { scroll-margin-top: 5.5rem; }
 select.field { color-scheme: dark; cursor: pointer; }
 select.field option { background: #0F172A; color: #F1F5F9; }
 
+/* Automatisierungs-Check (mehrstufiges Formular). Ohne JS: alle Schritte untereinander, keine Weiter-Buttons. */
+.check-step + .check-step { margin-top: 2.5rem; }
+.check-progress, .check-nav { display: none; }
+.js .check-progress { display: block; }
+.js .check-nav { display: inline-flex; }
+.js .check-step:not(.is-active) { display: none; }
+.js .check-step + .check-step { margin-top: 0; }
+.js #contact-form[data-step="1"] .check-prev { display: none; }
+.js #contact-form[data-step="3"] .check-next { display: none; }
+.js #contact-form:not([data-step="3"]) .check-submit { display: none; }
+.check-bar { width: 33.34%; transition: width .4s cubic-bezier(.2,.7,.2,1); }
+.check-step.is-active { animation: step-in .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes step-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .check-bar { transition: none; } .check-step.is-active { animation: none; } }
+
 /* Rechtstexte */
 .legal h2 { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 1.35rem; font-weight: 700; color: #F8FAFC; margin: 2.5rem 0 .75rem; }
 .legal h3 { font-weight: 600; color: #E2E8F0; margin: 1.5rem 0 .5rem; }

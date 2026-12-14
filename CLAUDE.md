@@ -42,7 +42,11 @@ README.md               Anleitung (RU) für GitHub Pages
   Tel. `+49 176 10312819` (`tel:+4917610312819`) · E-Mail `info@ag-ki.de` (einzige Mailadresse der Website).
 - Rechner: Formel `Stunden/Woche × AUTOMATION_SHARE (0,75) × WORK_WEEKS (46)`, Euro = × `HOURLY_RATE` (35 €).
   Bei Änderung der Parameter den Annahmen-Text in `#rechner` in `index.html` mit anpassen.
-- Formular-Felder: name, company, contact, topic (Anliegen, optional), callback (Rückrufzeit, optional), task. Neue Felder immer auch in Telegram-Text, mailto, Datenschutz Ziff. 5 ergänzen.
+- Formular = „Automatisierungs-Check“ in 3 Schritten (`.check-step[data-step]`, Zustand in `form[data-step]`):
+  1 industry (Pflicht, Radio) + size (optional) · 2 tasks[] (mind. 1 Checkbox) + hours (Regler, übernimmt Wert aus `#rechner`,
+  solange nicht selbst bewegt) · 3 name*, company, contact*, callback, task (optional), consent*.
+  Ohne JS: alle Schritte sichtbar, Absenden per `action="mailto:"`. Neue Felder immer auch in Telegram-Text, mailto
+  (Details auf 1200 Zeichen gekürzt), Datenschutz Ziff. 5 ergänzen.
 - Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.
   Telegram-Aufruf nutzt `URLSearchParams` (kein CORS-Preflight). Nutzereingaben werden HTML-escaped.
   Aktuell ist weder Telegram noch Proxy konfiguriert → Datenschutz Ziff. 5 beschreibt NUR den mailto-Weg.
