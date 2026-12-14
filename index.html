@@ -53,7 +53,7 @@
 
       <ul class="hidden items-center gap-1 text-sm font-medium lg:flex">
         <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#loesungen">Lösungen</a></li>
-        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#cases">Praxis-Cases</a></li>
+        <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#cases">Praxisbeispiele</a></li>
         <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#ablauf">Ablauf</a></li>
         <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#vorteile">Vorteile</a></li>
         <li><a class="rounded-lg px-4 py-2 text-slate-300 transition hover:bg-white/5 hover:text-white" href="#faq">FAQ</a></li>
@@ -70,7 +70,7 @@
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink-950/95 backdrop-blur-xl lg:hidden">
       <ul class="mx-auto max-w-7xl space-y-1 px-5 py-4 text-base font-medium sm:px-8">
         <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#loesungen">Lösungen</a></li>
-        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#cases">Praxis-Cases</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#cases">Praxisbeispiele</a></li>
         <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#ablauf">Ablauf</a></li>
         <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#vorteile">Vorteile</a></li>
         <li><a class="block rounded-lg px-3 py-3 text-slate-200 hover:bg-white/5" href="#faq">FAQ</a></li>
@@ -109,7 +109,7 @@
               <svg class="h-5 w-5 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a href="#cases" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-electric-400/60 bg-electric-500/15 px-8 py-5 text-lg font-bold text-white shadow-lg shadow-electric-500/20 backdrop-blur transition hover:-translate-y-0.5 hover:border-electric-400 hover:bg-electric-500/25">
-              Praxis-Beispiele ansehen
+              Praxisbeispiele ansehen
             </a>
           </div>
 
@@ -131,7 +131,7 @@
 
         <!-- Live-Demo -->
         <div class="reveal lg:col-span-5" style="--d:200ms">
-          <div class="mx-auto w-full max-w-[23rem]">
+          <div id="demo" class="mx-auto w-full max-w-[23rem] scroll-mt-24">
             <div class="mb-4 flex items-center justify-center gap-2 text-xs font-medium text-slate-400">
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-slow" aria-hidden="true"></span>
               Live-Demo – Szenario wählen und zusehen
@@ -360,7 +360,7 @@
     <section id="cases" class="relative py-20 sm:py-28">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mx-auto max-w-2xl text-center">
-          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Praxis-Beispiele</p>
+          <p class="reveal text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Praxisbeispiele</p>
           <h2 class="reveal mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">Echte Projekte. Messbare Ergebnisse.</h2>
           <p class="reveal mt-5 text-lg text-slate-400">Drei Lösungen aus unserem Portfolio – vom Problem bis zur Zahl.</p>
         </div>
@@ -371,13 +371,13 @@
             <header class="flex flex-col gap-4 border-b border-white/10 p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
               <div>
                 <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">Case 01</span>
+                  <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">Fallbeispiel 01</span>
                   <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Büro &amp; Finanzen</span>
                   <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Dokumenten-KI</span>
                 </div>
                 <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">Digitaler Büro- &amp; Finanz-Assistent (Dokumenten-KI)</h3>
               </div>
-              <a href="#top" data-demo="buero" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-5 py-3 text-base font-semibold text-emerald-200 shadow-lg shadow-emerald-500/10 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white md:self-auto">▶ In der Live-Demo ansehen</a>
+              <a href="#demo" data-demo="buero" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-5 py-3 text-base font-semibold text-emerald-200 shadow-lg shadow-emerald-500/10 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white md:self-auto">▶ In der Live-Demo ansehen</a>
             </header>
             <div class="case-flow">
               <div class="case-step">
@@ -408,7 +408,7 @@
             <header class="flex flex-col gap-4 border-b border-white/10 p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
               <div>
                 <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  <span class="rounded-full bg-electric-500/15 px-3 py-1 text-electric-400">Case 02</span>
+                  <span class="rounded-full bg-electric-500/15 px-3 py-1 text-electric-400">Fallbeispiel 02</span>
                   <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Handel &amp; Einkauf</span>
                   <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">🇩🇪 / 🇳🇱</span>
                 </div>
@@ -444,13 +444,13 @@
             <header class="flex flex-col gap-4 border-b border-white/10 p-7 sm:p-10 md:flex-row md:items-end md:justify-between">
               <div>
                 <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">Case 03</span>
+                  <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-emerald-300">Fallbeispiel 03</span>
                   <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Immobilienmakler</span>
                   <span class="rounded-full bg-white/5 px-3 py-1 text-slate-300">Lead-Assistent</span>
                 </div>
                 <h3 class="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">KI-Anfrage-Assistent für Immobilienmakler</h3>
               </div>
-              <a href="#top" data-demo="immo" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-5 py-3 text-base font-semibold text-emerald-200 shadow-lg shadow-emerald-500/10 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white md:self-auto">▶ In der Live-Demo ansehen</a>
+              <a href="#demo" data-demo="immo" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-emerald-400/60 bg-emerald-500/15 px-5 py-3 text-base font-semibold text-emerald-200 shadow-lg shadow-emerald-500/10 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-500/25 hover:text-white md:self-auto">▶ In der Live-Demo ansehen</a>
             </header>
             <div class="case-flow">
               <div class="case-step">

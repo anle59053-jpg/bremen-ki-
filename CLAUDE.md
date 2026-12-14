@@ -15,12 +15,12 @@ Sprache der Website: **Deutsch** (Geschäftsdeutsch, Sie-Form). Die Doku für de
 ```
 index.html              Startseite, Reihenfolge der Sektionen:
                         Navbar → Hero mit Live-Demo (#top) → Vorher/Nachher (#vergleich) → Lösungen (#loesungen)
-                        → Ersparnis-Rechner (#rechner) → Praxis-Cases (#cases) → Vorteile (#vorteile)
+                        → Ersparnis-Rechner (#rechner) → Praxisbeispiele (#cases) → Vorteile (#vorteile)
                         → Ablauf (#ablauf) → FAQ (#faq) → Kontakt (#kontakt) → Mobile Sticky-CTA → Footer
 impressum.html          Impressum nach § 5 DDG (Anton Gering, AG KI – Digitalisierung & Automation, Kleinunternehmer § 19 UStG)
 datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind CDN, Telegram)
 assets/css/styles.css   Ergänzende Styles: .glass, .reveal, .range, .field, .legal, Navbar-Scrollzustand;
-                        ab Block "v2": .phone/.chat/.msg-* (Demo), .vs-* (Vergleich), .case-* (Cases), .faq, .sticky-cta
+                        ab Block "v2": .phone/.chat/.msg-* (Demo), .vs-* (Vergleich), .case-* (Praxisbeispiele), .faq, .sticky-cta
 assets/js/tailwind-config.js  Farben (ink-950 #0B1120, ink-900 #0F172A, emerald-500 #10B981, electric-500 #3B82F6), Fonts
 assets/js/main.js       CONFIG oben (Telegram-Token, Chat-ID, Proxy, Fallback-Mail, Rechner-Parameter);
                         Navbar/Mobile-Menü, IntersectionObserver-Reveal, Rechner, Formular-Handler;

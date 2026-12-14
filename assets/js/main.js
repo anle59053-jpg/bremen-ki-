@@ -381,13 +381,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('demo-replay')?.addEventListener('click', () => start(current));
 
-  // Links "In der Live-Demo ansehen" aus den Cases
-  document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', () => start(a.dataset.demo)));
+  // Links "In der Live-Demo ansehen" aus den Praxisbeispielen
+  // → zur Demo scrollen, Telefon kurz hervorheben, Szenario starten.
+  let io = null;
+  const phone = document.querySelector('.phone');
+  document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (io) { io.disconnect(); io = null; }   // Auto-Start darf das gewählte Szenario nicht überschreiben
+    const target = document.getElementById('demo') || chat;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    if (phone && !reduceMotion) {
+      phone.classList.remove('is-spotlight'); void phone.offsetWidth; phone.classList.add('is-spotlight');
+      setTimeout(() => phone.classList.remove('is-spotlight'), 2400);
+    }
+    start(a.dataset.demo);
+    chat.focus({ preventScroll: true });
+  }));
 
   // Start, sobald die Demo sichtbar ist
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(en => en.isIntersecting)) { io.disconnect(); start('buero'); }
+    io = new IntersectionObserver(entries => {
+      if (entries.some(en => en.isIntersecting)) { io.disconnect(); io = null; start('buero'); }
     }, { threshold: 0.3 });
     io.observe(chat);
   } else start('buero');
