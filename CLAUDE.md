@@ -5,7 +5,7 @@ Sprache der Website: **Deutsch** (Geschäftsdeutsch, Sie-Form). Die Doku für de
 
 ## Stack
 - Reines HTML5, kein Build-Schritt, kein Node/npm im Projekt.
-- Tailwind CSS über Play-CDN (`https://cdn.tailwindcss.com`), Theme in `assets/js/tailwind-config.js`
+- Tailwind CSS über Play-CDN, Version fest gepinnt (`https://cdn.tailwindcss.com/3.4.17` – nicht auf unversioniert zurückstellen, Updates bewusst testen), Theme in `assets/js/tailwind-config.js`
   (muss **nach** dem CDN-Script geladen werden).
 - Schriften: Inter + Plus Jakarta Sans über **Bunny Fonts** (EU, DSGVO-freundlich). Kein Google Fonts verwenden.
 - Vanilla JS (`assets/js/main.js`), kein Framework.

@@ -436,14 +436,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // → zur Demo scrollen, Telefon kurz hervorheben, Szenario starten.
   let io = null;
   const phone = document.querySelector('.phone');
+  let spotlightTimer = 0;
   document.querySelectorAll('[data-demo]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     if (io) { io.disconnect(); io = null; }   // Auto-Start darf das gewählte Szenario nicht überschreiben
     const target = document.getElementById('demo') || chat;
     target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     if (phone && !reduceMotion) {
+      clearTimeout(spotlightTimer);   // Mehrfachklick: alte Zeitsteuerung darf neue Animation nicht abbrechen
       phone.classList.remove('is-spotlight'); void phone.offsetWidth; phone.classList.add('is-spotlight');
-      setTimeout(() => phone.classList.remove('is-spotlight'), 2400);
+      spotlightTimer = setTimeout(() => phone.classList.remove('is-spotlight'), 2400);
     }
     start(a.dataset.demo);
     chat.focus({ preventScroll: true });
