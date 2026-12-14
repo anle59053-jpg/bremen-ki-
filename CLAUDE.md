@@ -74,4 +74,7 @@ zu veröffentlichen, damit die Live-Site auf GitHub Pages aktualisiert wird:
 git add . && git commit -m "Update website" && git push origin main
 ```
 - Vorher die Prüfungen aus „Prüfen“ ausführen (keine neuen Validator-Fehler, `node --check` ok).
+- Automatisiert per Stop-Hook (`.claude/settings.json` → `.claude/hooks/autopush.sh`): läuft am Ende jeder
+  Claude-Antwort, committet/pusht nur bei Änderungen, bricht bei Telegram-Token, `.env`, Keys ab.
+  Abschalten: `/hooks` oder den Eintrag in `.claude/settings.json` entfernen.
 - Keine Geheimnisse committen (z. B. echter Telegram-Token in `CONFIG`, `.env`) – in dem Fall stoppen und nachfragen.
