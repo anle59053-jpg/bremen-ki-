@@ -18,7 +18,7 @@ index.html              Startseite, Reihenfolge der Sektionen:
                         → Ersparnis-Rechner (#rechner) → Praxisbeispiele (#cases) → Vorteile (#vorteile)
                         → Ablauf (#ablauf) → FAQ (#faq) → Kontakt (#kontakt) → Mobile Sticky-CTA → Footer
 impressum.html          Impressum nach § 5 DDG (Anton Gering, AG KI – Digitalisierung & Automation, Kleinunternehmer § 19 UStG)
-datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind CDN, Telegram)
+datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind CDN, Formular per mailto)
 assets/css/styles.css   Ergänzende Styles: .glass, .reveal, .range, .field, .legal, Navbar-Scrollzustand;
                         ab Block "v2": .phone/.chat/.msg-* (Demo), .vs-* (Vergleich), .case-* (Praxisbeispiele), .faq, .sticky-cta
 assets/js/tailwind-config.js  Farben (ink-950 #0B1120, ink-900 #0F172A, emerald-500 #10B981, electric-500 #3B82F6), Fonts
@@ -45,7 +45,9 @@ README.md               Anleitung (RU) für GitHub Pages
 - Formular-Felder: name, company, contact, topic (Anliegen, optional), callback (Rückrufzeit, optional), task. Neue Felder immer auch in Telegram-Text, mailto, Datenschutz Ziff. 5 ergänzen.
 - Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.
   Telegram-Aufruf nutzt `URLSearchParams` (kein CORS-Preflight). Nutzereingaben werden HTML-escaped.
-  Ändert sich der Zustellweg, Abschnitt 5 in `datenschutz.html` anpassen.
+  Aktuell ist weder Telegram noch Proxy konfiguriert → Datenschutz Ziff. 5 beschreibt NUR den mailto-Weg.
+  Vor dem Eintragen von Token/Proxy-URL Ziff. 5 um den Übermittlungsweg ergänzen (Telegram = Drittland VAE).
+- Keine sichtbaren Hinweise „für den Betreiber“ oder Muster-Vermerke in Impressum/Datenschutz – Notizen nur als HTML-Kommentar.
 
 ## Live-Demo im Hero (Smartphone-Chat)
 - Szenarien sind Daten im Objekt `SCENARIOS` in `main.js` (`buero`, `immo`, `markt`). Jeder Schritt:

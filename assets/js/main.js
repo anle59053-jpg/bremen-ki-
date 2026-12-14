@@ -10,6 +10,9 @@
  *  für Website-Anfragen (keine weiteren Rechte, in keiner Gruppe).
  *  Bei Missbrauch: Token über @BotFather → /revoke neu erzeugen.
  *  Sicherere Variante: Proxy (z. B. Cloudflare Worker) → PROXY_URL.
+ *  ⚠ DATENSCHUTZ: Wird TELEGRAM_BOT_TOKEN oder PROXY_URL gesetzt, MUSS vorher
+ *  datenschutz.html Ziff. 5 (Übermittlungsweg) ergänzt werden – aktuell steht
+ *  dort nur der mailto:-Weg.
  * ===================================================================== */
 const CONFIG = {
   TELEGRAM_BOT_TOKEN: '',          // z. B. '1234567890:AAH...'
