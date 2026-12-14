@@ -46,13 +46,13 @@ README.md               Anleitung (RU) für GitHub Pages
   Ändert sich der Zustellweg, Abschnitt 5 in `datenschutz.html` anpassen.
 
 ## Live-Demo im Hero (Smartphone-Chat)
-- Szenarien sind Daten im Objekt `SCENARIOS` in `main.js` (`buero`, `immo`). Jeder Schritt:
+- Szenarien sind Daten im Objekt `SCENARIOS` in `main.js` (`buero`, `immo`, `markt`). Jeder Schritt:
   `{ type: 'sys' | 'user' | 'bot', wait, typing, time, wide, html }`. `bot` mit `typing` zeigt vorher die Tipp-Animation.
 - Klickbare Buttons im Chat: `data-action="<name>"` → Folge-Schritte aus `SCENARIOS[x].actions[name](button)`.
   Nach dem Klick werden die Entscheidungs-Buttons derselben Nachricht gesperrt (Ausnahme `form`).
 - Tabs: `.demo-tab[data-scenario]` (role=tab, Pfeiltasten). Links mit `data-demo="buero"` starten ein Szenario.
 - Start erst, wenn der Chat sichtbar ist; bei `prefers-reduced-motion` ohne Verzögerung.
-- Alle Daten in der Demo sind fiktive Beispiele (Nordlicht Energie GmbH, Muster GmbH, „Julia Meyer“). Keine echten Kundendaten verwenden.
+- Alle Daten in der Demo sind fiktive Beispiele (Nordlicht Energie GmbH, Muster GmbH, „Julia Meyer“, Muster Handel). Keine echten Kundendaten verwenden.
 - Rechtlicher Ton: Human-in-the-Loop sichtbar halten (Freigabe-Button vor kritischen Aktionen).
 
 ## Inhaltliche Regeln

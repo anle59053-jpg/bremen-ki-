@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* =====================================================================
- *  LIVE-DEMO im Hero (Smartphone-Chat mit 2 Szenarien)
+ *  LIVE-DEMO im Hero (Smartphone-Chat mit 3 Szenarien)
  *  Szenarien sind reine Daten: Schritte mit Typ, Wartezeit und HTML.
  *  Typen: sys (Hinweiszeile), user (rechts, blau), bot (links, mit Tipp-Animation)
  * ===================================================================== */
@@ -294,6 +294,57 @@ document.addEventListener('DOMContentLoaded', () => {
         ],
         form: () => [
           { type: 'bot', typing: 800, time: '21:48', html: '📋 Die Selbstauskunft öffnet sich als kurzes, DSGVO-konformes Online-Formular. Die Daten landen direkt in Ihrem CRM.' }
+        ]
+      }
+    },
+    markt: {
+      title: 'Markt-Scanner',
+      sub: 'überwacht 24/7 · DE / NL · Muster Handel',
+      steps: [
+        { type: 'sys', html: 'Heute, 06:12 · Neues Inserat erkannt' },
+        { type: 'bot', typing: 1100, time: '06:12', wide: true, html:
+          `🔔 <b>Treffer auf Marktplaats (NL)</b> – passt zu Ihrem Suchprofil
+           <div class="data-card"><dl>
+             <dt>Artikel</dt><dd>E-Stapler 2,5 t · Bj. 2019</dd>
+             <dt>Standort</dt><dd>Groningen (NL)</dd>
+             <dt>Preis</dt><dd>8.900 €</dd>
+             <dt>Ø Wert DE</dt><dd>12.400 €</dd>
+             <dt>Transport</dt><dd>180 km · ca. 320 €</dd>
+           </dl></div>
+           Geschätzte Marge: <b class="text-emerald-400">≈ 3.180 €</b>` },
+        { type: 'bot', typing: 1500, time: '06:12', wide: true, html:
+          `✍️ Erste Nachricht an den Verkäufer – auf Niederländisch, bitte prüfen:
+           <div class="letter">
+             <p>Goedemorgen, is de heftruck nog beschikbaar? Wij kunnen deze week ophalen en direct betalen. Zou € 8.200 bespreekbaar zijn?</p>
+             <p class="mt-1 opacity-70">DE: Guten Morgen, ist der Stapler noch verfügbar? Wir können diese Woche abholen und sofort zahlen. Wären 8.200 € verhandelbar?</p>
+           </div>
+           <div class="chat-actions">
+             <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="approve">✓ Freigeben &amp; senden</button>
+             <button type="button" class="chat-btn chat-btn-ghost" data-action="price">Anderen Preis bieten</button>
+           </div>` }
+      ],
+      actions: {
+        approve: () => [
+          { type: 'user', wait: 150, time: '06:14', html: '✓ Freigegeben' },
+          { type: 'sys', wait: 500, html: '📤 Nachricht gesendet · 06:14 Uhr' },
+          { type: 'bot', typing: 1800, time: '06:31', wide: true, html:
+            `📩 <b>Antwort des Verkäufers</b> (NL → DE übersetzt):<br><i>„Guten Morgen! 8.400 € und er gehört Ihnen. Abholung am Donnerstag wäre ideal.“</i><br><br>
+             Neue Marge: <b class="text-emerald-400">≈ 3.680 €</b>. Zusagen und Abholung planen?
+             <div class="chat-actions">
+               <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="deal">✓ Zusagen &amp; Abholung planen</button>
+             </div>` }
+        ],
+        price: () => [
+          { type: 'user', wait: 150, time: '06:13', html: 'Bitte 8.000 € anbieten.' },
+          { type: 'bot', typing: 1000, time: '06:13', html:
+            `Angepasst auf <b>8.000 €</b> – Ton bleibt freundlich, Abholung und Sofortzahlung als Argument. Nichts geht raus ohne Ihre Freigabe.
+             <div class="chat-actions"><button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="approve">✓ Freigeben &amp; senden</button></div>` }
+        ],
+        deal: () => [
+          { type: 'user', wait: 150, time: '06:33', html: '✓ Zusagen' },
+          { type: 'bot', typing: 1200, time: '06:33', html:
+            `🤝 Zusage auf Niederländisch gesendet.<br>🚚 Route Bremen → Groningen: <b>ca. 2 Std. 15 Min.</b> · Abholung <b>Do, 10:00</b> im Kalender vorgemerkt.` },
+          { type: 'sys', wait: 400, html: '✅ Vom Inserat bis zur Zusage in 21 Minuten – noch vor Arbeitsbeginn' }
         ]
       }
     }
