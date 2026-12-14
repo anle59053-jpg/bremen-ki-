@@ -5,7 +5,7 @@ Sprache der Website: **Deutsch** (Geschäftsdeutsch, Sie-Form). Die Doku für de
 
 ## Stack
 - Reines HTML5, kein Build-Schritt, kein Node/npm im Projekt.
-- Tailwind CSS über Play-CDN, Version fest gepinnt (`https://cdn.tailwindcss.com/3.4.17` – nicht auf unversioniert zurückstellen, Updates bewusst testen), Theme in `assets/js/tailwind-config.js`
+- Tailwind CSS 3.4.17 (Play-CDN-Skript) als **lokale Kopie** `assets/js/vendor/tailwind-3.4.17.js` (Sicherheit + DSGVO: kein Fremd-CDN). Update: neue Datei herunterladen, testen, alle 3 HTML-Seiten umstellen. Theme in `assets/js/tailwind-config.js`
   (muss **nach** dem CDN-Script geladen werden).
 - Schriften: Inter + Plus Jakarta Sans über **Bunny Fonts** (EU, DSGVO-freundlich). Kein Google Fonts verwenden.
 - Vanilla JS (`assets/js/main.js`), kein Framework.
@@ -18,16 +18,24 @@ index.html              Startseite, Reihenfolge der Sektionen:
                         → Ersparnis-Rechner (#rechner) → Praxisbeispiele (#cases) → Vorteile (#vorteile)
                         → Ablauf (#ablauf) → FAQ (#faq) → Kontakt (#kontakt) → Mobile Sticky-CTA → Footer
 impressum.html          Impressum nach § 5 DDG (Anton Gering, AG KI – Digitalisierung & Automation, Kleinunternehmer § 19 UStG)
-datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind CDN, Formular per mailto)
+datenschutz.html        Datenschutzerklärung nach DSGVO (Hosting GitHub, Bunny Fonts, Tailwind lokal, Formular per mailto)
 assets/css/styles.css   Ergänzende Styles: .glass, .reveal, .range, .field, .legal, Navbar-Scrollzustand;
                         ab Block "v2": .phone/.chat/.msg-* (Demo), .vs-* (Vergleich), .case-* (Praxisbeispiele), .faq, .sticky-cta
 assets/js/tailwind-config.js  Farben (ink-950 #0B1120, ink-900 #0F172A, emerald-500 #10B981, electric-500 #3B82F6), Fonts
+assets/js/vendor/       tailwind-3.4.17.js (lokale Kopie des Play-CDN-Skripts)
 assets/js/main.js       CONFIG oben (Telegram-Token, Chat-ID, Proxy, Fallback-Mail, Rechner-Parameter);
                         Navbar/Mobile-Menü, IntersectionObserver-Reveal, Rechner, Formular-Handler;
                         danach Live-Demo (SCENARIOS-Objekt) und Mobile Sticky-CTA
 assets/img/favicon.svg  Logo-Platzhalter / Favicon
 README.md               Anleitung (RU) für GitHub Pages
 ```
+
+## Sicherheit
+- Jede Seite hat eine CSP per `<meta http-equiv="Content-Security-Policy">` (erlaubt: eigene Dateien, Bunny Fonts, `api.telegram.org`).
+  Neue externe Quelle (Skript, Bild, PROXY_URL, Kalender-Widget) → in der CSP **aller 3 Seiten** ergänzen, sonst blockiert der Browser sie.
+- Inline-Skript in `index.html` (`classList.add('js')`) ist per sha256-Hash erlaubt. Bei Änderung des Inline-Skripts den Hash neu berechnen,
+  keine weiteren Inline-Skripte oder `on*=`-Attribute einbauen.
+- `frame-ancestors`/Security-Header sind über GitHub Pages nicht setzbar (nur mit eigenem Hosting/Cloudflare).
 
 ## Konventionen
 - Scroll-Animation: Element bekommt Klasse `reveal`, optional Verzögerung per `style="--d:120ms"`.

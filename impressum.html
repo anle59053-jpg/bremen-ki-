@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sicherheit: CSP erlaubt nur eigene Dateien und Bunny Fonts. Bei neuen externen Quellen (z. B. PROXY_URL) hier ergänzen. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' data:; connect-src 'self' https://api.telegram.org; form-action 'self' mailto:; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Impressum | AG KI Bremen – KI-Automatisierung &amp; Digitale Assistenten für Unternehmen</title>
   <meta name="description" content="Impressum von AG KI Bremen – Anbieterkennzeichnung gemäß § 5 DDG.">
   <meta name="robots" content="noindex, follow">
@@ -10,7 +13,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700|plus-jakarta-sans:600,700,800&amp;display=swap">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/js/vendor/tailwind-3.4.17.js"></script>
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>

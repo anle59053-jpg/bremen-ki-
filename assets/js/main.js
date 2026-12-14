@@ -57,7 +57,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
       });
     }, { threshold: 0, rootMargin: '0px 0px 10% 0px' });   // kurz VOR dem Sichtbarwerden starten → kein „Nachziehen“ beim Scrollen
-    reveals.forEach(el => io.observe(el));
+    // Schutz: was beim Laden schon im Bild ist (Hero), sofort zeigen – nicht auf den ersten IO-Callback warten
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    reveals.forEach(el => {
+      if (el.getBoundingClientRect().top < vh * 1.1) el.classList.add('is-visible');
+      else io.observe(el);
+    });
   } else {
     reveals.forEach(el => el.classList.add('is-visible'));
   }
