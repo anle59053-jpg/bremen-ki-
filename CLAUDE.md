@@ -57,8 +57,9 @@ README.md               Anleitung (RU) für GitHub Pages
   (Details auf 1200 Zeichen gekürzt), Datenschutz Ziff. 5 ergänzen.
 - Formular: `PROXY_URL` hat Vorrang vor Telegram; ohne Konfiguration → `mailto:`-Fallback.
   Telegram-Aufruf nutzt `URLSearchParams` (kein CORS-Preflight). Nutzereingaben werden HTML-escaped.
-  Aktuell ist weder Telegram noch Proxy konfiguriert → Datenschutz Ziff. 5 beschreibt NUR den mailto-Weg.
-  Vor dem Eintragen von Token/Proxy-URL Ziff. 5 um den Übermittlungsweg ergänzen (Telegram = Drittland VAE).
+  Aktiv: `PROXY_URL` = Cloudflare Worker `ag-ki-leads` (https://ag-ki-leads.an24le17.workers.dev, Code in `cloudflare-worker/worker.js`,
+  Token/Chat-ID nur als Worker-Secrets, Origin-Check + Rate-Limit). Datenschutz Ziff. 5 beschreibt Cloudflare + Telegram (VAE, Art. 49).
+  Worker-Änderung: `npx wrangler@4 deploy worker.js --name ag-ki-leads` (CLOUDFLARE_API_TOKEN nötig). Bei Fehler: WhatsApp/mailto/Tel-Fallback.
 - Keine sichtbaren Hinweise „für den Betreiber“ oder Muster-Vermerke in Impressum/Datenschutz – Notizen nur als HTML-Kommentar.
 
 ## Live-Demo im Hero (Smartphone-Chat)

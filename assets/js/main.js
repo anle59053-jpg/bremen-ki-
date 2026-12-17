@@ -17,7 +17,7 @@
 const CONFIG = {
   TELEGRAM_BOT_TOKEN: '',          // z. B. '1234567890:AAH...'
   CHAT_ID: '',                     // z. B. '123456789'
-  PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {industry, size, tasks, hours, estimate, name, company, contact, callback, task, page}
+  PROXY_URL: 'https://ag-ki-leads.an24le17.workers.dev',   // optional: eigener Endpoint, erhält JSON {industry, size, tasks, hours, estimate, name, company, contact, callback, task, page}
   FALLBACK_EMAIL: 'info@ag-ki.de',
   WHATSAPP: '4917610312819',       // Fallback-Link bei Übertragungsfehler (wa.me, nur Ziffern)
   HOURLY_RATE: 35,                 // € pro Stunde (Rechner)
