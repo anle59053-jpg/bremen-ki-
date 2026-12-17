@@ -11,18 +11,21 @@
 | E-Mail для запасного варианта | `assets/js/main.js` → `FALLBACK_EMAIL` |
 | Telegram | `assets/js/main.js` → `TELEGRAM_BOT_TOKEN` и `CHAT_ID` (см. ниже) |
 
-### Как подключить Telegram
-1. В Telegram откройте **@BotFather** → `/newbot` → получите токен вида `123456:ABC...`.
-2. Напишите своему боту любое сообщение (иначе он не сможет вам писать).
-3. Узнайте свой `CHAT_ID`: напишите **@userinfobot**, он пришлёт ваш ID.
-4. Впишите оба значения в начало файла `assets/js/main.js`.
+### Как подключить Telegram (через Cloudflare Worker — токен не попадает на сайт)
+1. В Telegram откройте **@BotFather** → `/newbot` → получите токен. Напишите своему боту любое сообщение (иначе он не сможет вам писать).
+2. Свой `chat_id` узнайте у **@userinfobot**.
+3. Зайдите на [dash.cloudflare.com](https://dash.cloudflare.com) (бесплатный аккаунт) → **Workers & Pages** → **Create** → **Create Worker** → **Deploy**.
+4. **Edit code** → замените весь код содержимым файла `cloudflare-worker/worker.js` → **Deploy**.
+5. **Settings → Variables and Secrets → Add**:
+   - `TELEGRAM_BOT_TOKEN` (тип **Secret**) — токен бота;
+   - `TELEGRAM_CHAT_ID` (тип **Secret**) — ваш ID;
+   - `ALLOWED_ORIGINS` (необязательно) — если появится свой домен, например `https://anle59053-jpg.github.io,https://ag-ki.de`.
+6. Адрес Worker'а (`https://….workers.dev`) впишите в `PROXY_URL` в `assets/js/main.js` и в CSP (`connect-src`) всех трёх HTML-страниц.
 
-> ⚠️ **Важно:** на GitHub Pages нет сервера, поэтому токен виден любому, кто откроет исходный код страницы.
-> Заведите **отдельного бота только для заявок**: не добавляйте его в группы и не давайте ему других прав.
-> Если начнётся спам, сделайте `/revoke` в @BotFather и впишите новый токен.
-> Вариант надёжнее: бесплатный Cloudflare Worker как прокси, его адрес вписывается в `PROXY_URL`.
->
-> Если Telegram не настроен или недоступен, форма откроет почтовую программу посетителя (`mailto:`).
+Защита в Worker'е: принимает запросы только с адреса сайта, не больше 5 заявок за 10 минут с одного IP, отсекает honeypot, обрезает слишком длинные поля.
+Токен **никогда** не вписывайте в `main.js`: сайт публичный, токен увидит любой.
+
+> Если прокси не настроен или недоступен, форма предложит WhatsApp, E-Mail (`mailto:`) и звонок.
 
 ## 2. Публикация на GitHub Pages
 

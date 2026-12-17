@@ -279,3 +279,8 @@ select.field option { background: #0F172A; color: #F1F5F9; }
   .faq::details-content { transition: none !important; }
   .sticky-cta { transition: none; }
 }
+
+/* Lade-Indikator im Absende-Button (Formular → Telegram-Proxy) */
+.spinner { width: 1.1em; height: 1.1em; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }

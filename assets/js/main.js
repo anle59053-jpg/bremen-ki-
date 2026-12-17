@@ -19,6 +19,7 @@ const CONFIG = {
   CHAT_ID: '',                     // z. B. '123456789'
   PROXY_URL: '',                   // optional: eigener Endpoint, erhält JSON {industry, size, tasks, hours, estimate, name, company, contact, callback, task, page}
   FALLBACK_EMAIL: 'info@ag-ki.de',
+  WHATSAPP: '4917610312819',       // Fallback-Link bei Übertragungsfehler (wa.me, nur Ziffern)
   HOURLY_RATE: 35,                 // € pro Stunde (Rechner)
   AUTOMATION_SHARE: 0.75,          // Anteil der Routine, der realistisch automatisierbar ist
   WORK_WEEKS: 46                   // Arbeitswochen pro Jahr (abzgl. Urlaub/Feiertage)
@@ -231,11 +232,16 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const sendProxy = async d => {
-    const res = await fetch(CONFIG.PROXY_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...d, page: location.href })
-    });
-    if (!res.ok) throw new Error('Proxy-Fehler ' + res.status);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);   // Spinner darf nicht ewig hängen
+    try {
+      const res = await fetch(CONFIG.PROXY_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...d, page: location.href }), signal: ctrl.signal
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error('Proxy-Fehler ' + res.status + (json.error ? ' ' + json.error : ''));
+    } finally { clearTimeout(timer); }
   };
 
   let sending = false;
@@ -275,20 +281,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const label = submitBtn.innerHTML;
     sending = true;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Wird gesendet …';
+    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Wird gesendet …';
+    submitBtn.setAttribute('aria-busy', 'true');
     try {
       if (CONFIG.PROXY_URL) await sendProxy(d); else await sendTelegram(d);
       form.reset();
       hoursTouched = false; syncFromCalculator(); paintHours();
       goTo(1, { focus: false });
-      showStatus('ok', '<strong>Vielen Dank!</strong> Ihre Anfrage ist eingegangen. Wir melden uns in der Regel innerhalb von 24 Stunden (werktags).');
+      showStatus('ok', '<strong>Vielen Dank! Ihre Anfrage wurde erfolgreich gesendet.</strong> Wir melden uns in der Regel innerhalb von 24 Stunden (werktags).');
     } catch (err) {
       console.error(err);
-      showStatus('warn', `Die Übertragung hat leider nicht geklappt. <a class="underline font-semibold" href="${buildMailto(d)}">Anfrage stattdessen per E-Mail senden</a>.`);
+      showStatus('warn', `Die Übertragung hat leider nicht geklappt. Bitte erreichen Sie uns direkt: ` +
+        `<a class="underline font-semibold" href="https://wa.me/${CONFIG.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · ` +
+        `<a class="underline font-semibold" href="${buildMailto(d)}">Anfrage per E-Mail senden</a> · ` +
+        `<a class="underline font-semibold" href="tel:+${CONFIG.WHATSAPP}">Anrufen</a>`);
     } finally {
       sending = false;
       submitBtn.disabled = false;
       submitBtn.innerHTML = label;
+      submitBtn.removeAttribute('aria-busy');
     }
   });
 
