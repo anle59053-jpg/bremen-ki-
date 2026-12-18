@@ -28,6 +28,8 @@ assets/js/main.js       CONFIG oben (Telegram-Token, Chat-ID, Proxy, Fallback-Ma
                         danach Live-Demo (SCENARIOS-Objekt) und Mobile Sticky-CTA
 assets/img/favicon.svg  Logo-Platzhalter / Favicon
 README.md               Anleitung (RU) für GitHub Pages
+.htmlvalidate.json      html-validate-Konfig: recommended, aber long-title + no-inline-style aus
+                        (Marken-Titel > 70 Zeichen, style="--d:…" für Reveal-Verzögerung sind gewollt)
 ```
 
 ## Sicherheit
