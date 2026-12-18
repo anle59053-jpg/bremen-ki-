@@ -27,6 +27,24 @@ const CONFIG = {
 
 document.documentElement.classList.add('js');
 
+/* ---------- Seitenstart immer oben (iOS Safari / Telegram-Browser) ----------
+ * Mobile Browser stellen sonst die alte Scrollposition wieder her (z. B. am Formular).
+ * Nur ohne Anker (#kontakt etc.) und nur, solange der Nutzer selbst noch nicht scrollt. */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+(() => {
+  let userScrolled = false;
+  const mark = () => { userScrolled = true; };
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, mark, { once: true, passive: true }));
+  const toTop = () => {
+    if (window.location.hash || userScrolled) return;
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); }
+  };
+  toTop();
+  document.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('load', () => { toTop(); setTimeout(toTop, 50); });
+  window.addEventListener('pageshow', e => { if (e.persisted) toTop(); });
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Jahr im Footer ---------- */
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
