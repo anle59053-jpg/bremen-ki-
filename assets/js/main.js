@@ -29,20 +29,25 @@ document.documentElement.classList.add('js');
 
 /* ---------- Seitenstart immer oben (iOS Safari / Telegram-Browser) ----------
  * Mobile Browser stellen sonst die alte Scrollposition wieder her (z. B. am Formular).
- * Nur ohne Anker (#kontakt etc.) und nur, solange der Nutzer selbst noch nicht scrollt. */
+ * Nur ohne Anker (#kontakt etc.) und nur, solange der Nutzer selbst noch nicht scrollt.
+ * Mit Anker: einmal hinspringen, danach Hash aus der Adresse entfernen → Neuladen startet oben. */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 (() => {
+  const startHash = window.location.hash;   // einmal merken – der Hash wird unten entfernt
   let userScrolled = false;
   const mark = () => { userScrolled = true; };
   ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(t => window.addEventListener(t, mark, { once: true, passive: true }));
   const toTop = () => {
-    if (window.location.hash || userScrolled) return;
+    if (startHash || userScrolled) return;
     try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (_) { window.scrollTo(0, 0); }
   };
   toTop();
   document.addEventListener('DOMContentLoaded', toTop);
   // iOS/Telegram stellen die Position teils erst nach "load" wieder her → kurz nachfassen
-  window.addEventListener('load', () => { toTop(); [50, 150, 400, 800].forEach(ms => setTimeout(toTop, ms)); });
+  window.addEventListener('load', () => {
+    toTop(); [50, 150, 400, 800].forEach(ms => setTimeout(toTop, ms));
+    if (startHash) history.replaceState(history.state, '', location.pathname + location.search);
+  });
   window.addEventListener('pageshow', e => { if (e.persisted) toTop(); });
 })();
 
