@@ -41,7 +41,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   };
   toTop();
   document.addEventListener('DOMContentLoaded', toTop);
-  window.addEventListener('load', () => { toTop(); setTimeout(toTop, 50); });
+  // iOS/Telegram stellen die Position teils erst nach "load" wieder her → kurz nachfassen
+  window.addEventListener('load', () => { toTop(); [50, 150, 400, 800].forEach(ms => setTimeout(toTop, ms)); });
   window.addEventListener('pageshow', e => { if (e.persisted) toTop(); });
 })();
 
@@ -482,7 +483,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let queue = Promise.resolve();
 
   const sleep = ms => new Promise(r => setTimeout(r, reduceMotion ? 0 : ms));
-  const scrollDown = () => chat.scrollTo({ top: chat.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+  // scrollTop statt scrollTo({behavior}) – bewegt garantiert nur den Chat, nie die Seite (iOS); weich per CSS
+  const scrollDown = () => { chat.scrollTop = chat.scrollHeight; };
 
   const render = step => {
     if (step.type === 'sys') {

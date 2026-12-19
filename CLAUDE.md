@@ -35,7 +35,8 @@ README.md               Anleitung (RU) für GitHub Pages
 ## Sicherheit
 - Jede Seite hat eine CSP per `<meta http-equiv="Content-Security-Policy">` (erlaubt: eigene Dateien, Bunny Fonts, `api.telegram.org`).
   Neue externe Quelle (Skript, Bild, PROXY_URL, Kalender-Widget) → in der CSP **aller 3 Seiten** ergänzen, sonst blockiert der Browser sie.
-- Inline-Skript in `index.html` (`classList.add('js')`) ist per sha256-Hash erlaubt. Bei Änderung des Inline-Skripts den Hash neu berechnen,
+- Inline-Skript im `<head>` aller 3 Seiten (identisch: `classList.add('js')` + Scroll-Reset nach oben ohne Hash,
+  `history.scrollRestoration='manual'` – Fix für iPhone/Telegram-Autoscroll) ist per sha256-Hash erlaubt. Bei Änderung des Inline-Skripts den Hash neu berechnen,
   keine weiteren Inline-Skripte oder `on*=`-Attribute einbauen.
 - `frame-ancestors`/Security-Header sind über GitHub Pages nicht setzbar (nur mit eigenem Hosting/Cloudflare).
 
