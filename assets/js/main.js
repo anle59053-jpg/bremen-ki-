@@ -46,6 +46,19 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('pageshow', e => { if (e.persisted) toTop(); });
 })();
 
+/* ---------- Anker-Links (#kontakt, Menü …) scrollen, ohne den Hash in die Adresse zu schreiben ----------
+ * Sonst landet z. B. …/#kontakt in Tab, Verlauf und Safari-Autovervollständigung → Seite öffnet später am Formular.
+ * Externe Links mit Hash funktionieren weiterhin. Weich/hart über CSS scroll-behavior (inkl. reduced-motion). */
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="#"]:not([href="#main"])');   // Skip-Link: Standard (Fokus für Tastatur)
+  const id = a && a.getAttribute('href').slice(1);
+  const target = id && document.getElementById(decodeURIComponent(id));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ block: 'start' });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Jahr im Footer ---------- */
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
