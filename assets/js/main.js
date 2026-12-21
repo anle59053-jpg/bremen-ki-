@@ -357,6 +357,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const today = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
   const SCENARIOS = {
+    kunde: {
+      title: 'KI-Sekretär',
+      sub: 'WhatsApp · antwortet 24/7',
+      steps: [
+        { type: 'sys', html: 'Heute, 21:30 · WhatsApp · Büro geschlossen' },
+        { type: 'user', wait: 500, time: '21:30', html:
+          'Hi! I just moved to Bremen and need a consultation about my tax return. Do you have an appointment next week?' },
+        { type: 'sys', wait: 500, html: '🌐 Sprache erkannt: Englisch → Antwort auf Englisch' },
+        { type: 'bot', typing: 1200, time: '21:30', wide: true, html:
+          `Good evening and welcome to Bremen! 👋 Yes, we can help. Is it about <b>employment income</b> or <b>self-employment</b>?
+           <div class="chat-actions">
+             <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="topic" data-topic="Employment">Employment</button>
+             <button type="button" class="chat-btn chat-btn-primary" data-action="topic" data-topic="Self-employed">Self-employed</button>
+           </div>` },
+        { type: 'sys', wait: 300, html: '⚡ Antwort nach 3 Sekunden – um 21:30 Uhr' }
+      ],
+      actions: {
+        topic: btn => [
+          { type: 'user', wait: 150, time: '21:31', html: btn.dataset.topic },
+          { type: 'bot', typing: 1100, time: '21:31', wide: true, html:
+            `Thank you! These slots are free next week (45 min, in our office or by video):
+             <div class="chat-actions">
+               <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="slot" data-slot="Tue, 10:00" data-topic="${btn.dataset.topic}">Tue, 10:00</button>
+               <button type="button" class="chat-btn chat-btn-primary" data-action="slot" data-slot="Thu, 16:30" data-topic="${btn.dataset.topic}">Thu, 16:30</button>
+             </div>` }
+        ],
+        slot: btn => [
+          { type: 'user', wait: 150, time: '21:31', html: `${btn.dataset.slot} is perfect. I'm Daniel.` },
+          { type: 'bot', typing: 1100, time: '21:31', html:
+            `Confirmed, Daniel: <b>${btn.dataset.slot}</b>. 📎 Please bring your income statement – or send a photo of it here and I'll check that it's complete.` },
+          { type: 'sys', wait: 600, html:
+            `🔒 Intern: Termin im Kalender eingetragen · Zusammenfassung an den Inhaber per Telegram:<br><b>Neue Anfrage</b> · Daniel · Steuererklärung (${btn.dataset.topic === 'Employment' ? 'Arbeitnehmer' : 'Selbstständig'}) · ${btn.dataset.slot.replace('Tue', 'Di').replace('Thu', 'Do')} · Sprache: EN` },
+          { type: 'sys', wait: 400, html: '✅ Neuer Kunde gewonnen – während das Büro geschlossen war' }
+        ]
+      }
+    },
+
     buero: {
       title: 'Büro-Assistent',
       sub: 'online · Server in Deutschland',
@@ -496,7 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const titleEl = document.getElementById('chat-title');
   const subEl = document.getElementById('chat-sub');
   const tabs = [...document.querySelectorAll('.demo-tab')];
-  let current = 'buero';
+  let current = 'kunde';
   let runId = 0;
   let queue = Promise.resolve();
 
@@ -598,10 +635,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Start, sobald die Demo sichtbar ist
   if ('IntersectionObserver' in window) {
     io = new IntersectionObserver(entries => {
-      if (entries.some(en => en.isIntersecting)) { io.disconnect(); io = null; start('buero'); }
+      if (entries.some(en => en.isIntersecting)) { io.disconnect(); io = null; start('kunde'); }
     }, { threshold: 0.3 });
     io.observe(chat);
-  } else start('buero');
+  } else start('kunde');
 });
 
 /* =====================================================================

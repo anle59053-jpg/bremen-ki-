@@ -95,15 +95,15 @@
         <div class="lg:col-span-7">
           <p class="reveal inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300 sm:text-sm">
             <span class="relative flex h-2 w-2"><span class="animate-pulse-slow absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
-            🇩🇪 100 % DSGVO-konform • Hosting in Deutschland
+            KI-Automatisierung für Unternehmen in Bremen
           </p>
 
           <h1 class="reveal mt-6 font-display text-[2rem] font-extrabold leading-[1.08] min-[380px]:text-[2.35rem] tracking-tight text-white sm:text-5xl xl:text-[4.1rem]" style="--d:80ms">
-            <span class="text-gradient">KI-Automatisierung</span> &amp; Digitale Assistenten für Unternehmen in Bremen
+            Ihr digitaler <span class="text-gradient">KI-Sekretär</span> für WhatsApp, Telegram &amp; Website
           </h1>
 
           <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-slate-400 sm:text-xl" style="--d:160ms">
-            Sparen Sie 10–15 Stunden Büroarbeit pro Woche. Wir entwickeln maßgeschneiderte KI-Lösungen für E-Mail-Bearbeitung, Dokumentenmanagement und Kundenkommunikation – ohne teure Abo-Fallen.
+            Beantwortet Kundenanfragen rund um die Uhr, prüft PDF-Unterlagen in 5&nbsp;Sekunden und trägt Termine automatisch ein – speziell für Unternehmen in Bremen.
           </p>
 
           <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style="--d:240ms">
@@ -116,20 +116,11 @@
             </a>
           </div>
 
-          <dl class="reveal mt-10 grid max-w-xl grid-cols-1 gap-3 min-[380px]:grid-cols-3" style="--d:320ms">
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3 sm:px-4">
-              <dt class="text-[11px] font-medium uppercase tracking-normal text-slate-500 sm:tracking-wider">Antwortzeit</dt>
-              <dd class="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">≈ 10 Sek.</dd>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3 sm:px-4">
-              <dt class="text-[11px] font-medium uppercase tracking-normal text-slate-500 sm:tracking-wider">Prototyp</dt>
-              <dd class="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">48 Std.</dd>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-3 sm:px-4">
-              <dt class="text-[11px] font-medium uppercase tracking-normal text-slate-500 sm:tracking-wider">Betrieb ab</dt>
-              <dd class="mt-1 font-display text-xl font-extrabold text-white sm:text-2xl">5&nbsp;€/Mon.</dd>
-            </div>
-          </dl>
+          <ul class="reveal mt-6 flex max-w-xl flex-wrap gap-2 text-sm font-semibold text-slate-200" style="--d:320ms">
+            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2"><span aria-hidden="true">⚡</span> Antwort an Kunden in 3&nbsp;Sek.</li>
+            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2"><span aria-hidden="true">🇩🇪🇬🇧🇷🇺</span> Deutsch, Englisch, Russisch</li>
+            <li class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-emerald-300"><span aria-hidden="true">🔒</span> 100&nbsp;% DSGVO-konform</li>
+          </ul>
         </div>
 
         <!-- Live-Demo -->
@@ -140,8 +131,11 @@
               Live-Demo – Szenario wählen und zusehen
             </div>
 
-            <div class="grid grid-cols-3 gap-1 rounded-2xl border border-white/10 bg-ink-900/80 p-1" role="tablist" aria-label="Demo-Szenarien">
-              <button type="button" role="tab" id="tab-buero" class="demo-tab" aria-selected="true" aria-controls="chat" data-scenario="buero">
+            <div class="grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-ink-900/80 p-1" role="tablist" aria-label="Demo-Szenarien">
+              <button type="button" role="tab" id="tab-kunde" class="demo-tab" aria-selected="true" aria-controls="chat" data-scenario="kunde">
+                <span aria-hidden="true">💬</span> Sekretär
+              </button>
+              <button type="button" role="tab" id="tab-buero" class="demo-tab" aria-selected="false" aria-controls="chat" data-scenario="buero" tabindex="-1">
                 <span aria-hidden="true">🧾</span> Büro
               </button>
               <button type="button" role="tab" id="tab-immo" class="demo-tab" aria-selected="false" aria-controls="chat" data-scenario="immo" tabindex="-1">
@@ -158,8 +152,8 @@
                 <div class="flex items-center gap-3 border-b border-white/5 bg-ink-900/95 px-4 pb-3 pt-9">
                   <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-electric-500 text-sm font-bold text-ink-950" aria-hidden="true">KI</div>
                   <div class="min-w-0">
-                    <p id="chat-title" class="truncate text-sm font-semibold text-white">Büro-Assistent</p>
-                    <p id="chat-sub" class="truncate text-[11px] text-emerald-400">online · Server in Deutschland</p>
+                    <p id="chat-title" class="truncate text-sm font-semibold text-white">KI-Sekretär</p>
+                    <p id="chat-sub" class="truncate text-[11px] text-emerald-400">WhatsApp · antwortet 24/7</p>
                   </div>
                   <button type="button" id="demo-replay" class="ml-auto rounded-full p-2 text-slate-400 transition hover:bg-white/10 hover:text-white" aria-label="Demo neu starten">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>

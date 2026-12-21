@@ -137,10 +137,8 @@ select.field option { background: #0F172A; color: #F1F5F9; }
 .demo-tab:hover { color: #fff; }
 .demo-tab[aria-selected="true"] { background: #34D399; color: #0B1120; box-shadow: 0 8px 22px -6px rgba(52,211,153,.75); }
 .demo-tab:focus-visible { outline: 2px solid #60A5FA; outline-offset: 2px; }
-/* Sehr schmale Displays (≤ 380 px): 3 Tabs passen sonst nicht nebeneinander */
-@media (max-width: 380px) {
-  .demo-tab { flex-direction: column; gap: .1rem; padding: .4rem .25rem; font-size: .72rem; line-height: 1.1; }
-}
+/* 4 Tabs in 23rem: immer Icon über Text, sonst passen sie nicht nebeneinander */
+.demo-tab { flex-direction: column; gap: .1rem; padding: .4rem .25rem; font-size: .72rem; line-height: 1.1; }
 
 /* Smartphone-Rahmen */
 .phone { position: relative; border-radius: 2.75rem; padding: .6rem;
