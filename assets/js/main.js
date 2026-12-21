@@ -384,9 +384,14 @@ document.addEventListener('DOMContentLoaded', () => {
             'Здравствуйте! Можно записаться на консультацию? Я пока плохо говорю по-немецки.' },
           { type: 'bot', typing: 1200, time: '21:42', html:
             'Здравствуйте! Конечно, консультацию можно провести на русском. Свободно: <b>ср, 14:00</b> или <b>пт, 09:30</b>. Какое время вам удобно?' },
+          { type: 'sys', wait: 1200, html: 'Neuer Chat · 21:55 · Website-Chat' },
+          { type: 'user', wait: 400, time: '21:55', html:
+            'Hi! Do you also offer consultations in English? I work at a company in the Überseestadt.' },
+          { type: 'bot', typing: 1100, time: '21:55', html:
+            'Hi! Of course – we are happy to advise you in English. Free slots: <b>Mon, 11:00</b> or <b>Wed, 15:30</b>. Which one suits you?' },
           { type: 'sys', wait: 500, html:
             '🌐 Antwortet automatisch in der Sprache des Kunden – die Zusammenfassung erhalten Sie auf Deutsch' },
-          { type: 'sys', wait: 400, html: '✅ Zwei neue Kunden – während das Büro geschlossen war' }
+          { type: 'sys', wait: 400, html: '✅ Drei neue Kunden – während das Büro geschlossen war' }
         ]
       }
     },
