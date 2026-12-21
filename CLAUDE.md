@@ -66,7 +66,7 @@ README.md               Anleitung (RU) für GitHub Pages
 - Keine sichtbaren Hinweise „für den Betreiber“ oder Muster-Vermerke in Impressum/Datenschutz – Notizen nur als HTML-Kommentar.
 
 ## Live-Demo im Hero (Smartphone-Chat)
-- Szenarien sind Daten im Objekt `SCENARIOS` in `main.js` (`buero`, `immo`, `markt`). Jeder Schritt:
+- Szenarien sind Daten im Objekt `SCENARIOS` in `main.js` (`kunde` = Start/„KI-Sekretär“, `buero`, `immo`, `markt`). Jeder Schritt:
   `{ type: 'sys' | 'user' | 'bot', wait, typing, time, wide, html }`. `bot` mit `typing` zeigt vorher die Tipp-Animation.
 - Klickbare Buttons im Chat: `data-action="<name>"` → Folge-Schritte aus `SCENARIOS[x].actions[name](button)`.
   Nach dem Klick werden die Entscheidungs-Buttons derselben Nachricht gesperrt (Ausnahme `form`).
