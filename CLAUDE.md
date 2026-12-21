@@ -72,7 +72,7 @@ README.md               Anleitung (RU) für GitHub Pages
   Nach dem Klick werden die Entscheidungs-Buttons derselben Nachricht gesperrt (Ausnahme `form`).
 - Tabs: `.demo-tab[data-scenario]` (role=tab, Pfeiltasten). Links mit `data-demo="buero"` starten ein Szenario.
 - Start erst, wenn der Chat sichtbar ist; bei `prefers-reduced-motion` ohne Verzögerung.
-- Alle Daten in der Demo sind fiktive Beispiele (Nordlicht Energie GmbH, Muster GmbH, „Julia Meyer“, Muster Handel). Keine echten Kundendaten verwenden.
+- Alle Daten in der Demo sind fiktive Beispiele (Nordlicht Energie GmbH, Muster GmbH, „Julia Meyer“, „Daniel Weber“, Muster Handel). Keine echten Kundendaten verwenden.
 - Rechtlicher Ton: Human-in-the-Loop sichtbar halten (Freigabe-Button vor kritischen Aktionen).
 
 ## Inhaltliche Regeln

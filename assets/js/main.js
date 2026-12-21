@@ -363,33 +363,30 @@ document.addEventListener('DOMContentLoaded', () => {
       steps: [
         { type: 'sys', html: 'Heute, 21:30 · WhatsApp · Büro geschlossen' },
         { type: 'user', wait: 500, time: '21:30', html:
-          'Hi! I just moved to Bremen and need a consultation about my tax return. Do you have an appointment next week?' },
-        { type: 'sys', wait: 500, html: '🌐 Sprache erkannt: Englisch → Antwort auf Englisch' },
+          'Guten Abend! Ich bin neu in Bremen und brauche Hilfe bei meiner Steuererklärung. Haben Sie nächste Woche einen Termin frei?' },
         { type: 'bot', typing: 1200, time: '21:30', wide: true, html:
-          `Good evening and welcome to Bremen! 👋 Yes, we can help. Is it about <b>employment income</b> or <b>self-employment</b>?
+          `Guten Abend und herzlich willkommen in Bremen! 👋 Gern helfen wir Ihnen. Diese Termine sind nächste Woche frei (45 Min., im Büro oder per Video):
            <div class="chat-actions">
-             <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="topic" data-topic="Employment">Employment</button>
-             <button type="button" class="chat-btn chat-btn-primary" data-action="topic" data-topic="Self-employed">Self-employed</button>
+             <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="slot" data-slot="Di, 10:00">Di, 10:00</button>
+             <button type="button" class="chat-btn chat-btn-primary" data-action="slot" data-slot="Do, 16:30">Do, 16:30</button>
            </div>` },
         { type: 'sys', wait: 300, html: '⚡ Antwort nach 3 Sekunden – um 21:30 Uhr' }
       ],
       actions: {
-        topic: btn => [
-          { type: 'user', wait: 150, time: '21:31', html: btn.dataset.topic },
-          { type: 'bot', typing: 1100, time: '21:31', wide: true, html:
-            `Thank you! These slots are free next week (45 min, in our office or by video):
-             <div class="chat-actions">
-               <button type="button" class="chat-btn chat-btn-primary chat-btn-pulse" data-action="slot" data-slot="Tue, 10:00" data-topic="${btn.dataset.topic}">Tue, 10:00</button>
-               <button type="button" class="chat-btn chat-btn-primary" data-action="slot" data-slot="Thu, 16:30" data-topic="${btn.dataset.topic}">Thu, 16:30</button>
-             </div>` }
-        ],
         slot: btn => [
-          { type: 'user', wait: 150, time: '21:31', html: `${btn.dataset.slot} is perfect. I'm Daniel.` },
+          { type: 'user', wait: 150, time: '21:31', html: `${btn.dataset.slot} passt perfekt. Daniel Weber.` },
           { type: 'bot', typing: 1100, time: '21:31', html:
-            `Confirmed, Daniel: <b>${btn.dataset.slot}</b>. 📎 Please bring your income statement – or send a photo of it here and I'll check that it's complete.` },
+            `Bestätigt, Herr Weber: <b>${btn.dataset.slot} Uhr</b>. 📎 Bringen Sie bitte Ihre Lohnsteuerbescheinigung mit – oder schicken Sie hier ein Foto, dann prüfe ich vorab, ob alles vollständig ist.` },
           { type: 'sys', wait: 600, html:
-            `🔒 Intern: Termin im Kalender eingetragen · Zusammenfassung an den Inhaber per Telegram:<br><b>Neue Anfrage</b> · Daniel · Steuererklärung (${btn.dataset.topic === 'Employment' ? 'Arbeitnehmer' : 'Selbstständig'}) · ${btn.dataset.slot.replace('Tue', 'Di').replace('Thu', 'Do')} · Sprache: EN` },
-          { type: 'sys', wait: 400, html: '✅ Neuer Kunde gewonnen – während das Büro geschlossen war' }
+            `🔒 Intern: Termin im Kalender · an den Inhaber per Telegram:<br><b>Neue Anfrage</b> · Daniel Weber · Steuererklärung · ${btn.dataset.slot}` },
+          { type: 'sys', wait: 1400, html: 'Neuer Chat · 21:42 · WhatsApp' },
+          { type: 'user', wait: 400, time: '21:42', html:
+            'Здравствуйте! Можно записаться на консультацию? Я пока плохо говорю по-немецки.' },
+          { type: 'bot', typing: 1200, time: '21:42', html:
+            'Здравствуйте! Конечно, консультацию можно провести на русском. Свободно: <b>ср, 14:00</b> или <b>пт, 09:30</b>. Какое время вам удобно?' },
+          { type: 'sys', wait: 500, html:
+            '🌐 Antwortet automatisch in der Sprache des Kunden – die Zusammenfassung erhalten Sie auf Deutsch' },
+          { type: 'sys', wait: 400, html: '✅ Zwei neue Kunden – während das Büro geschlossen war' }
         ]
       }
     },
