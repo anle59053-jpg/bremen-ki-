@@ -391,7 +391,20 @@ document.addEventListener('DOMContentLoaded', () => {
             'Hi! Of course – we are happy to advise you in English. Free slots: <b>Mon, 11:00</b> or <b>Wed, 15:30</b>. Which one suits you?' },
           { type: 'sys', wait: 500, html:
             '🌐 Antwortet automatisch in der Sprache des Kunden – die Zusammenfassung erhalten Sie auf Deutsch' },
-          { type: 'sys', wait: 400, html: '✅ Drei neue Kunden – während das Büro geschlossen war' }
+          { type: 'sys', wait: 1200, html: 'Neuer Chat · 22:10 · Telegram' },
+          { type: 'user', wait: 400, time: '22:10', html:
+            `<div class="file-pill"><span class="file-icon">PDF</span><span><b>Lohnsteuerbescheinigung_2025.pdf</b><br><span class="opacity-75">96 KB</span></span></div>
+             Hier meine Unterlagen für den Termin am Freitag. – Anna Schulz` },
+          { type: 'bot', typing: 1300, time: '22:10', wide: true, html:
+            `<span class="chip-ok">⚡ Geprüft in 4,2 s</span>
+             <div class="data-card"><dl>
+               <dt>Dokument</dt><dd>Lohnsteuerbescheinigung 2025 ✓</dd>
+               <dt>Steuer-ID</dt><dd>vorhanden ✓</dd>
+               <dt>Arbeitgeber</dt><dd>lesbar ✓</dd>
+               <dt>Es fehlt</dt><dd>Nachweis Umzugskosten</dd>
+             </dl></div>
+             Danke, Frau Schulz! Bitte bringen Sie am Freitag noch die Rechnung der Umzugsfirma mit – dann ist alles vollständig.` },
+          { type: 'sys', wait: 400, html: '✅ Drei neue Kunden und Unterlagen geprüft – während das Büro geschlossen war' }
         ]
       }
     },
