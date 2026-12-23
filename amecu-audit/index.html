@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>amecu × AG KI • Bremen — Audit & Maßnahmen-Checkliste</title>
+<style>
+:root{
+  --ink:#0a0f1e; --ink2:#111830; --card:#141c36; --card2:#18223f; --line:rgba(255,255,255,.09);
+  --txt:#eef1f8; --mut:#9aa4bf; --gold:#d9b66f; --gold2:#f3dca6;
+  --teal:#4fd1b5; --red:#ff7a7a; --blue:#7aa8ff; --violet:#b48cff; --amber:#ffc46b;
+  --r:20px; --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ink);color:var(--txt);line-height:1.55;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(217,182,111,.13),transparent 60%),
+  radial-gradient(900px 500px at -10% 30%,rgba(79,209,181,.07),transparent 60%)}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);
+  background:rgba(10,15,30,.74);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a37f3c);
+  display:grid;place-items:center;color:#1b1406;font-weight:800;font-size:13px;box-shadow:0 4px 18px rgba(217,182,111,.35)}
+.brand small{color:var(--mut);font-weight:500}
+nav.links{display:flex;gap:20px;font-size:14px;color:var(--mut)}
+nav.links a{text-decoration:none;color:inherit}nav.links a:hover{color:var(--txt)}
+@media(max-width:860px){nav.links{display:none}}
+@media(max-width:400px){.brand small{display:none}}
+
+/* hero */
+.hero{padding:56px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5.4vw,56px);line-height:1.08;letter-spacing:-.01em;margin:16px 0 16px}
+h1 em{font-style:italic;color:var(--gold2)}
+.lead{color:var(--mut);font-size:clamp(16px,2vw,18.5px);max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut)}
+.chip b{color:var(--txt);font-weight:600}
+
+/* summary tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;text-decoration:none;color:inherit;display:block;transition:.2s}
+.tile:hover{border-color:rgba(217,182,111,.4);transform:translateY(-2px)}
+.tile .n{font-family:var(--serif);font-size:30px;line-height:1}
+.tile .t{font-size:13.5px;color:var(--mut);margin-top:6px}
+.tile .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
+.tile .bar i{display:block;height:100%;width:0;background:var(--c,var(--gold));transition:width .35s}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section.block{padding:42px 0 8px;scroll-margin-top:70px}
+.bhead{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.bnum{flex-shrink:0;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#0a0f1e;background:var(--c)}
+.bhead h2{font-family:var(--serif);font-weight:500;font-size:clamp(24px,3.4vw,34px);line-height:1.15}
+.bhead p{color:var(--mut);margin-top:6px;max-width:760px}
+.b1{--c:var(--red)} .b2{--c:var(--amber)} .b3{--c:var(--violet)} .b4{--c:var(--teal)}
+
+/* items */
+.item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:12px 0;transition:border-color .2s,background .2s;overflow:hidden}
+.item:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:.55}
+.item.on{border-color:color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--card)),var(--card))}
+.item.on:before{opacity:1}
+.irow{display:flex;gap:14px;padding:18px 18px 16px 20px;cursor:pointer;align-items:flex-start;-webkit-tap-highlight-color:transparent}
+.cb{flex-shrink:0;width:30px;height:30px;border-radius:9px;border:2px solid rgba(255,255,255,.28);display:grid;place-items:center;margin-top:1px;transition:.18s;background:rgba(0,0,0,.15)}
+.cb svg{width:18px;height:18px;opacity:0;transform:scale(.6);transition:.18s}
+.item.on .cb{background:var(--c);border-color:var(--c)}
+.item.on .cb svg{opacity:1;transform:none}
+.cb input{position:absolute;opacity:0;pointer-events:none}
+.ititle{font-weight:650;font-size:16.5px;line-height:1.35}
+.ititle .id{font-family:var(--mono);font-size:12px;color:var(--mut);font-weight:500;margin-right:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:11.5px;font-weight:650;letter-spacing:.02em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.tag.p1{color:#1a0b0b;background:var(--red);border-color:transparent}
+.tag.p2{color:#1f1504;background:var(--amber);border-color:transparent}
+.tag.p3{color:#0a0f1e;background:var(--blue);border-color:transparent}
+.ibody{padding:0 20px 18px 64px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.box h4{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:700}
+.box.fix h4{color:var(--teal)} .box.find h4{color:var(--red)}
+.box ul{padding-left:18px} .box li{margin:3px 0}
+.box.wide{grid-column:1/-1}
+q,.quote{font-family:var(--mono);font-size:13px;background:rgba(255,122,122,.08);border:1px dashed rgba(255,122,122,.35);border-radius:8px;padding:2px 6px;color:#ffd0d0;quotes:none}
+code{font-family:var(--mono);font-size:12.5px;background:rgba(255,255,255,.06);border-radius:6px;padding:1px 6px}
+.good{font-family:var(--mono);font-size:13px;background:rgba(79,209,181,.08);border:1px dashed rgba(79,209,181,.4);border-radius:8px;padding:2px 6px;color:#c9fff1}
+.note{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+@media(max-width:700px){.ibody{grid-template-columns:1fr;padding:0 16px 16px 16px}.irow{padding:16px}}
+
+/* mockup */
+.mock{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv{border-radius:14px;padding:14px;border:1px solid var(--line);background:#f6f7fb;color:#151a2b;font-size:13.5px}
+.pv .lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:8px}
+.pv.bad .lbl{color:#c43b3b}.pv.ok .lbl{color:#11866c}
+.pv .h{font-weight:750;font-size:16px;line-height:1.25}
+.pv .sub{color:#5b6280;margin:4px 0 8px}
+.pv .price{font-weight:800;font-size:18px;margin:6px 0}
+.spec{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.spec span{font-size:11.5px;background:#e8ebf5;border-radius:999px;padding:3px 8px;font-weight:600}
+.btns{display:grid;gap:6px}
+.btn{border-radius:10px;padding:9px 10px;font-weight:700;text-align:center;font-size:13px}
+.btn.cart{background:#151a2b;color:#fff}.btn.wa{background:#25D366;color:#06301a}.btn.td{background:#fff;border:1.5px solid #151a2b}
+@media(max-width:700px){.mock{grid-template-columns:1fr}}
+
+/* outro */
+.panel{background:linear-gradient(135deg,rgba(217,182,111,.12),rgba(79,209,181,.06));border:1px solid rgba(217,182,111,.25);border-radius:var(--r);padding:22px;margin-top:14px}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:8px}
+.panel ol,.panel ul{padding-left:20px;color:var(--txt)} .panel li{margin:6px 0}
+.panel p{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+footer{color:var(--mut);font-size:13px;padding:40px 0 20px;border-top:1px solid var(--line);margin-top:40px}
+
+/* sticky action bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,15,30,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.dock .wrap{display:flex;align-items:center;gap:12px}
+.dock .count{font-weight:700;font-size:15px;white-space:nowrap}
+.dock .count small{color:var(--mut);font-weight:500}
+.dock .prog{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;min-width:40px}
+.dock .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .3s}
+.dbtn{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);color:var(--txt);white-space:nowrap}
+.dbtn.pri{background:var(--gold);color:#1b1406;border-color:transparent}
+.dbtn:active{transform:scale(.97)}
+@media(max-width:520px){.dbtn.sec{display:none}.dock .count small{display:none}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;
+  background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* filter */
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.filter button{all:unset;cursor:pointer;font-size:13px;font-weight:650;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.filter button[aria-pressed=true]{color:#0a0f1e;background:var(--txt);border-color:transparent}
+body.only-on .item:not(.on){display:none}
+
+/* print */
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header,.dock,.filter,.toast{display:none!important}
+  .item,.box,.tile,.panel{background:#fff!important;border-color:#bbb!important;color:#000;break-inside:avoid}
+  .box h4,.lead,.bhead p,.chip,.tile .t,.note{color:#444!important}
+  q,.quote{color:#900;background:#fee}
+  .good{color:#064;background:#efe}
+  body.print-sel .item:not(.on){display:none}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <div class="brand"><div class="logo">AG</div><span>AG KI • Bremen <small>× amecu</small></span></div>
+    <nav class="links">
+      <a href="#b1"><span class="de">Kritisch</span></a>
+      <a href="#b2"><span class="de">Konversion</span></a>
+      <a href="#b3"><span class="de">Werbung</span></a>
+      <a href="#b4"><span class="de">Steuergeräte</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="de">Audit & Maßnahmenplan</span></span>
+    <h1 class="de">amecu: Mehr Vertrauen, mehr Anfragen, <em>weniger Handarbeit.</em></h1>
+    
+    <p class="lead de">Prüfung von <b>scootstore.amecu.de</b> (Startseite, Produktseiten, Zubehör, Warenkorb, Werkstatt) und <b>amecu.de</b> (Steuergeräte-Reparatur, Online-Auftragsformular). Haken Sie im Gespräch einfach an, welche Punkte wir umsetzen – die Auswahl bleibt auf diesem Gerät gespeichert.</p>
+    
+    <div class="meta">
+      <span class="chip"><span class="de">Kunde</span>: <b>amecu UG · Thomas</b></span>
+      <span class="chip"><b>Kurfürstenallee 47 D, 28211 Bremen</b></span>
+      <span class="chip"><span class="de">Stand</span>: <b>22.12.2026</b></span>
+      <span class="chip"><span class="de">Erstellt von</span>: <b>AG KI • Bremen</b></span>
+    </div>
+
+    <div class="tiles">
+      <a class="tile b1" href="#b1" style="--c:var(--red)"><div class="n" data-count="b1">0/0</div><div class="t"><span class="de">Kritische Fehler</span></div><div class="bar"><i data-bar="b1"></i></div></a>
+      <a class="tile b2" href="#b2" style="--c:var(--amber)"><div class="n" data-count="b2">0/0</div><div class="t"><span class="de">Konversion & Kontakt</span></div><div class="bar"><i data-bar="b2"></i></div></a>
+      <a class="tile b3" href="#b3" style="--c:var(--violet)"><div class="n" data-count="b3">0/0</div><div class="t"><span class="de">Werbe-Automation</span></div><div class="bar"><i data-bar="b3"></i></div></a>
+      <a class="tile b4" href="#b4" style="--c:var(--teal)"><div class="n" data-count="b4">0/0</div><div class="t"><span class="de">Steuergeräte-Annahme</span></div><div class="bar"><i data-bar="b4"></i></div></a>
+    </div>
+
+    <div class="filter" role="group">
+      <button type="button" id="fAll" aria-pressed="true"><span class="de">Alle Punkte</span></button>
+      <button type="button" id="fOn" aria-pressed="false"><span class="de">Nur ausgewählte</span></button>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCK 1 ===================== -->
+  <section class="block b1" id="b1">
+    <div class="bhead">
+      <div class="bnum">1</div>
+      <div>
+        <h2 class="de">Kritische Fehler auf scootstore.amecu.de</h2>
+        
+        <p class="de">Zuerst beheben: Diese Punkte kosten bei jedem Besuch Vertrauen und Google-Sichtbarkeit – unabhängig von jeder Werbung.</p>
+        
+      </div>
+    </div>
+
+    <div class="item" data-id="1.1" data-b="b1">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">1.1</span><span class="de">Werbeslogan statt Modellname in H1 & Seitentitel</span></div>
+        <div class="tags"><span class="tag p1">P1</span><span class="tag">SEO</span><span class="tag"><span class="de">Vertrauen</span></span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Auf <code>/Shop/Details/20</code> lautet H1 und &lt;title&gt; <q>Wenn dir 20 km/h zu langsam und ein Moped zu unflexibel ist.</q> – das Wort <b>„Egret GTs“</b> fehlt komplett. Im Zubehörblock entsteht daraus: <q>Passendes Zubehör für Ihren Wenn dir 20 km/h zu langsam…</q>. Gleiches Muster bei Egret GT (<q>Für alle, die jeden Tag fahren…</q>) und beim All-Terrain-Modell (499 €, zusätzlich „Kein Bild“). Auch die Bild-ALT-Texte tragen den Slogan.</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Feld „Modellname“ von „Slogan“ trennen. H1 = <span class="good">Egret GTs – E-Scooter mit Sitz, 45 km/h</span>, Slogan als Unterzeile. Title = <span class="good">Egret GTs kaufen · 45 km/h · AMECU Bremen</span>. ALT-Texte = Modell + Ansicht.</span>
+          
+          <span class="note de">Nutzen: Google findet Suchen wie „Egret GTs kaufen Bremen“; Kunde erkennt sofort das Modell.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="1.2" data-b="b1">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">1.2</span><span class="de">Keine Kerndaten im ersten Bildschirm (Tempo, Reichweite, Führerschein, Versicherung)</span></div>
+        <div class="tags"><span class="tag p1">P1</span><span class="tag"><span class="de">Konversion</span></span><span class="tag"><span class="de">Rechtssicherheit</span></span><span class="tag"><span class="de">Aufwand: S–M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Die Produktseite des Egret GTs (2 199 €) zeigt nur Slogan, Preis und „In den Warenkorb“ – <b>keine Beschreibung, keine technischen Daten</b>. Ob 20 km/h (eKFV, ohne Führerschein) oder 45 km/h (Kleinkraftrad) steht nur in der Kurzbeschreibung der Übersicht. Hinweise auf <b>Führerschein AM/B</b>, <b>Versicherungskennzeichen</b> und Helmpflicht fehlen ganz.</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Spec-Chips direkt unter dem Preis: Höchstgeschwindigkeit · Reichweite (lt. Hersteller) · Gewicht · Ladezeit · <b>Führerschein AM/B</b> · <b>Versicherungskennzeichen nötig</b> · Helmpflicht. Dazu ein Vergleichsbalken „20 km/h vs. 45 km/h – was brauche ich?“ für alle Modelle.</span>
+          
+          <span class="note de">Nutzen: weniger Rückfragen und Retouren; Käufer fühlt sich bei 2 199 € sicher.</span>
+          
+        </div>
+        <div class="mock">
+          <div class="pv bad"><div class="lbl"><span class="de">Heute</span> · /Shop/Details/20</div>
+            <div class="h">Wenn dir 20 km/h zu langsam und ein Moped zu unflexibel ist.</div>
+            <div class="price">2199,00 €</div>
+            <div class="btns"><div class="btn cart">In den Warenkorb</div></div>
+          </div>
+          <div class="pv ok"><div class="lbl"><span class="de">Vorschlag</span></div>
+            <div class="h">Egret GTs – E-Scooter mit Sitz, 45 km/h</div>
+            <div class="sub">Wenn dir 20 km/h zu langsam und ein Moped zu unflexibel ist.</div>
+            <div class="spec"><span>⚡ 45 km/h</span><span>🔋 Reichweite lt. Hersteller</span><span>🪪 Führerschein AM / B</span><span>🛡️ Versicherungskennzeichen</span><span>⛑️ Helmpflicht</span></div>
+            <div class="price">2 199,00 € <small style="font-weight:600;color:#5b6280">· <span class="de">Finanzierung möglich</span></small></div>
+            <div class="btns"><div class="btn cart">In den Warenkorb</div><div class="btn wa">💬 Frage per WhatsApp</div><div class="btn td">🛵 Probefahrt in Bremen buchen</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="1.3" data-b="b1">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">1.3</span><span class="de">„Geprüft kompatibel“ – aber jedes Modell zeigt dieselben 11 Zubehörteile</span></div>
+        <div class="tags"><span class="tag p1">P1</span><span class="tag"><span class="de">Retouren</span></span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Egret GTs (Details/20) und Egret Unit (Details/22) zeigen exakt die gleiche Liste unter <q>Diese Artikel sind geprüft kompatibel mit Ihrem gewählten Modell</q> – darunter <i>Fast Charger (One 2021)</i>, <i>Phone Mount Egret X/Egret Pro</i>, <i>Cargo Carrier Egret Pro</i>, <i>Easy Bag</i> (für Ey!).</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Kompatibilitäts-Tabelle Modell ↔ Zubehör (einmalig von Thomas bestätigt) und Anzeige nur passender Artikel. Dieselbe Tabelle speist später den KI-Berater (Punkt 2.3).</span>
+          
+          <span class="note de">Nutzen: das Versprechen „geprüft kompatibel“ stimmt wirklich → weniger Fehlkäufe.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="1.4" data-b="b1">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">1.4</span><span class="de">SEO-Grundlagen fehlen: Meta-Description, Link-Vorschau, Produkt-Schema</span></div>
+        <div class="tags"><span class="tag p2">P2</span><span class="tag">SEO</span><span class="tag">WhatsApp</span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Startseite und Produktseiten haben <b>keine Meta-Description</b>, <b>keine Open-Graph-Tags</b> und <b>kein schema.org/Product</b>. Folge: Ein geteilter Link in WhatsApp/Facebook erscheint ohne Bild und Text; Google zeigt keinen Preis und keine Verfügbarkeit („Sofort lieferbar“) im Suchergebnis. (amecu.de hat diese Daten bereits.)</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Automatisch pro Produkt erzeugen: Description, <code>og:title/og:image</code>, JSON-LD (Name, Preis, Verfügbarkeit, Marke EGRET, Händler Bremen). Fehlendes Produktbild ergänzen.</span>
+          
+          <span class="note de">Voraussetzung für Block 3: jeder geteilte Link sieht professionell aus.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="1.5" data-b="b1">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">1.5</span><span class="de">Gütesiegel & Bewertungen ohne Quelle</span></div>
+        <div class="tags"><span class="tag p2">P2</span><span class="tag"><span class="de">Abmahnrisiko</span></span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Startseite: <q>★★★★★ 4,6 / 5 · über 500 Kundenbewertungen</q>, <q>Fachpresse Testsieger 2026</q>, <q>Verbrauchermagazin Qualitätssiegel</q>, <q>Innovation Award</q> – ohne Link, Quelle oder Zeitraum.</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Quelle verlinken (z. B. Google-Bewertungen des Bremer Standorts, konkreter Testbericht für EGRET) oder entfernen. Echte Google-Bewertungen als Widget einbinden. <i>Rechtliche Prüfung bleibt beim Anwalt.</i></span>
+          
+          <span class="note de">Belegbare Bewertungen wirken stärker – und sind abmahnsicher.</span>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCK 2 ===================== -->
+  <section class="block b2" id="b2">
+    <div class="bhead">
+      <div class="bnum">2</div>
+      <div>
+        <h2 class="de">Konversion & Kontakt – teure Käufe abschließen</h2>
+        
+        <p class="de">Bei 1 899–2 199 € kauft kaum jemand „blind“ per Warenkorb. Der Kunde will fragen, sehen und probefahren – und genau dafür gibt es auf der Produktseite heute keinen Weg.</p>
+        
+      </div>
+    </div>
+
+    <div class="item" data-id="2.1" data-b="b2">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">2.1</span><span class="de">WhatsApp-Button „Frage zu diesem Modell“ neben „In den Warenkorb“</span></div>
+        <div class="tags"><span class="tag p1">P1</span><span class="tag"><span class="de">Quick Win</span></span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Der Shop wirbt mit <q>Persönliche Beratung per Telefon, WhatsApp & E-Mail</q>, aber es gibt <b>nirgends einen klickbaren WhatsApp-Link</b>. Auch die Seite <code>/Home/Reparatur</code> schreibt „am schnellsten per WhatsApp“ und bietet dann nur „E-Mail senden“. Die Nummer 01525-2761883 steht nur auf amecu.de.</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Grüner Button unter dem Warenkorb + schwebender Button auf Mobil. Link öffnet WhatsApp mit vorausgefüllter Nachricht: <span class="good">Hallo, ich interessiere mich für den Egret GTs (2 199 €) …</span> – Thomas sieht sofort, um welches Modell es geht.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="2.2" data-b="b2">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">2.2</span><span class="de">„Probefahrt in Bremen – Kurfürstenallee 47 D“ online buchbar</span></div>
+        <div class="tags"><span class="tag p1">P1</span><span class="tag"><span class="de">Lokaler Vorteil</span></span><span class="tag"><span class="de">Aufwand: S–M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Der stärkste Vorteil gegenüber Online-Riesen – ein echter Laden mit Werkstatt in Bremen – wird auf der Produktseite gar nicht erwähnt. Keine Adresse, keine Öffnungszeiten, keine Terminfunktion.</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Button „Probefahrt buchen“ → 3 Felder (Modell vorausgewählt, Wunschtermin, Telefon) → Bestätigung + Erinnerung per WhatsApp am Vortag, mit Google-Maps-Link. Termine landen direkt in Thomas’ Kalender.</span>
+          
+          <span class="note de">Probefahrt = höchste Abschlussquote bei Fahrzeugen ab 1 500 €.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="2.3" data-b="b2">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">2.3</span><span class="de">KI-Berater 24/7: Zubehör-Kompatibilität, Versand, Finanzierung</span></div>
+        <div class="tags"><span class="tag p2">P2</span><span class="tag">KI</span><span class="tag">DE · EN · RU · TR</span><span class="tag"><span class="de">Aufwand: M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box"><h4><span class="de">Was der Berater kann</span></h4>
+          <ul class="de"><li>„Passt das Easy Lock an den GTs?“ – Antwort aus der Kompatibilitäts-Tabelle (1.3)</li><li>Lieferzeit, Versandkosten, Rückgabe, Abholung in Bremen</li><li>„Brauche ich einen Führerschein?“ – 20 vs. 45 km/h erklärt</li><li>Finanzierung / Ratenkauf / Dienstrad-Leasing erklären</li><li>Antwortet nachts und am Wochenende in der Sprache des Kunden</li></ul>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Leitplanken</span></h4>
+          <ul class="de"><li>Antwortet nur aus Shop-Daten – keine erfundenen Preise</li><li>Unklare Fälle → Übergabe an Thomas per WhatsApp mit Zusammenfassung</li><li>DSGVO: Hinweis im Chat, Hosting in der EU, keine Speicherung ohne Zweck</li></ul>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="2.4" data-b="b2">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">2.4</span><span class="de">Finanzierung sichtbar machen & leeren Warenkorb nutzen</span></div>
+        <div class="tags"><span class="tag p3">P3</span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box find"><h4><span class="de">Befund</span></h4>
+          <span class="de">Zahlungsarten nur als <q>Kreditkarte & weitere Methoden</q>; kein „ab … €/Monat“. Der leere Warenkorb ist eine Sackgasse (<q>Ihr Warenkorb ist leer.</q>).</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Maßnahme</span></h4>
+          <span class="de">Monatsrate unter dem Preis (sofern der Zahlungsanbieter es anbietet), Logos der Zahlarten. Im leeren Warenkorb: Bestseller + WhatsApp + Probefahrt.</span>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCK 3 ===================== -->
+  <section class="block b3" id="b3">
+    <div class="bhead">
+      <div class="bnum">3</div>
+      <div>
+        <h2 class="de">Werbung in Messengern & Portalen automatisieren</h2>
+        
+        <p class="de">Ein Foto oder ein Modellname rein – fertige Posts für alle Kanäle raus. Thomas gibt nur noch frei.</p>
+        
+      </div>
+    </div>
+
+    <div class="item" data-id="3.1" data-b="b3">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">3.1</span><span class="de">KI-Postgenerator: 1 Foto → WhatsApp Status/Kanal, Kleinanzeigen, Instagram, Facebook</span></div>
+        <div class="tags"><span class="tag p2">P2</span><span class="tag">KI</span><span class="tag"><span class="de">Aufwand: M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box"><h4><span class="de">Je Kanal das passende Format</span></h4>
+          <ul class="de"><li><b>WhatsApp Status / Kanal:</b> kurzer Text + Bild 9:16, Preis, „Probefahrt in Bremen“</li><li><b>Kleinanzeigen (Bremen 28211):</b> Titel ≤ 65 Zeichen, Kategorie, Preis, Beschreibung mit Fakten aus 1.2</li><li><b>Instagram:</b> Caption, Hashtags (#bremen #escooter #egret), Story-Variante</li><li><b>Facebook:</b> Post + Marketplace-Text</li></ul>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Ablauf</span></h4>
+          <span class="de">Thomas schickt ein Foto an den Bot → nach ~1 Minute kommen alle Texte zurück → „Freigeben“ antippen → kopieren/posten. Sprachen: DE, optional EN/RU/TR für Bremer Zielgruppen.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="3.2" data-b="b3">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">3.2</span><span class="de">Automatischer QR-Code mit Kanal-Tracking auf jedem Bild</span></div>
+        <div class="tags"><span class="tag p2">P2</span><span class="tag"><span class="de">Messbar</span></span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box"><h4><span class="de">Was passiert</span></h4>
+          <span class="de">Der Generator setzt einen QR-Code direkt auf das Bild (Produktseite oder WhatsApp-Chat). Jeder Kanal bekommt einen eigenen Link-Parameter (<code>?src=kleinanzeigen</code>, <code>?src=wa-status</code> …).</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Nutzen</span></h4>
+          <span class="de">Monatlich sichtbar, welcher Kanal wirklich Anfragen und Verkäufe bringt – Werbezeit gezielt einsetzen. Ideal auch für Aufkleber/Flyer im Laden.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="3.3" data-b="b3">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">3.3</span><span class="de">Wochenplan: saisonale Themen automatisch vorschlagen</span></div>
+        <div class="tags"><span class="tag p3">P3</span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box wide"><h4><span class="de">Beispiele</span></h4>
+          <span class="de">Frühjahrs-Check in der Werkstatt · Neue Versicherungskennzeichen ab 1. März (für 45-km/h-Modelle) · Akku-Pflege im Winter · „Sofort lieferbar“-Highlights · Zubehör-Bundles. Jeden Montag kommen 3 fertige Vorschläge per WhatsApp.</span>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOCK 4 ===================== -->
+  <section class="block b4" id="b4">
+    <div class="bhead">
+      <div class="bnum">4</div>
+      <div>
+        <h2 class="de">Steuergeräte-Werkstatt: Annahme ohne E-Mail-Pingpong</h2>
+        
+        <p class="de">Das Online-Auftragsformular auf amecu.de hat 5 Schritte und rund 30 Felder (Hersteller, KBA-Nr., FIN, Gerätetyp, Teilenummer, Fehlercode …). Viele Kunden scheitern daran oder schreiben erst eine E-Mail mit halben Angaben.</p>
+        
+      </div>
+    </div>
+
+    <div class="item" data-id="4.1" data-b="b4">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">4.1</span><span class="de">Messenger-Vorabfrage: Fahrzeug- & Teiledaten automatisch sammeln</span></div>
+        <div class="tags"><span class="tag p1">P1</span><span class="tag">WhatsApp</span><span class="tag">KI</span><span class="tag"><span class="de">Aufwand: M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box"><h4><span class="de">Dialog (Beispiel)</span></h4>
+          <ol class="de" style="padding-left:18px"><li>Fahrzeug? → „VW Golf 7, 2016, Diesel“</li><li>Foto vom Fahrzeugschein (optional) → KBA-Nr./FIN werden ausgelesen</li><li>Foto vom Steuergeräte-Etikett → Hersteller & Teilenummer</li><li>Gerätetyp, Fehlerbild, Fehlercode, Gerät aus eigenem Fahrzeug?</li></ol>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Ergebnis</span></h4>
+          <span class="de">Thomas erhält eine saubere Zusammenfassung (Ticket) und kann sofort sagen: reparierbar / Austauschgerät / Preisrahmen. Keine 5 E-Mails mehr für fehlende Teilenummern.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="4.2" data-b="b4">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">4.2</span><span class="de">Vorausgefüllter Link zum Annahme-Antrag</span></div>
+        <div class="tags"><span class="tag p2">P2</span><span class="tag"><span class="de">Aufwand: S–M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box"><h4><span class="de">Heute</span></h4>
+          <span class="de">Kunde muss alle 5 Schritte von Hand ausfüllen – auch Daten, die er schon per E-Mail/Telefon genannt hat.</span>
+          
+        </div>
+        <div class="box fix"><h4><span class="de">Neu</span></h4>
+          <span class="de">Nach der Vorabfrage (4.1) bekommt der Kunde einen persönlichen Link, in dem Fahrzeug- und Gerätedaten bereits eingetragen sind. Er ergänzt nur Adresse, Zustimmungen und sendet ab. <span class="note">Technik: Vorbelegung per Link-Parameter im bestehenden Formular – kein Neubau der Website.</span></span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="4.3" data-b="b4">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">4.3</span><span class="de">Status-Updates per WhatsApp: eingegangen → Diagnose → versendet</span></div>
+        <div class="tags"><span class="tag p3">P3</span><span class="tag"><span class="de">Weniger Anrufe</span></span><span class="tag"><span class="de">Aufwand: M</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box wide"><h4><span class="de">Idee</span></h4>
+          <span class="de">Automatische Nachricht mit Auftragsnummer und Versandanleitung nach dem Absenden; danach kurze Status-Meldungen per Knopfdruck aus der Werkstatt. Beantwortet die häufigste Frage „Wo ist mein Steuergerät?“ ohne Telefonat.</span>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="item" data-id="4.4" data-b="b4">
+      <label class="irow"><span class="cb"><input type="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0f1e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+        <div><div class="ititle"><span class="id">4.4</span><span class="de">Ein Kontaktkanal für beide Geschäftsbereiche</span></div>
+        <div class="tags"><span class="tag p3">P3</span><span class="tag"><span class="de">Aufwand: S</span></span></div></div>
+      </label>
+      <div class="ibody">
+        <div class="box wide"><h4><span class="de">Idee</span></h4>
+          <span class="de">Ein WhatsApp-Business-Eingang, der Anfragen automatisch sortiert: E-Scooter-Kauf · E-Scooter-Reparatur · Steuergeräte. Jede Anfrage startet den passenden Ablauf (2.3 oder 4.1) – Thomas behält alles in einem Postfach.</span>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEXT STEPS ===================== -->
+  <section class="block" id="next">
+    <div class="grid2">
+      <div class="panel">
+        <h3 class="de">Empfohlene Reihenfolge</h3>
+        <ol class="de"><li><b>Woche 1:</b> 1.1, 1.2, 1.3, 2.1 – sofort sichtbare Wirkung, geringer Aufwand</li><li><b>Woche 2–3:</b> 2.2 Probefahrt, 1.4 SEO, 4.1 Vorabfrage</li><li><b>Ab Woche 4:</b> 2.3 KI-Berater, 3.1–3.2 Postgenerator mit QR</li></ol>
+        
+      </div>
+      <div class="panel">
+        <h3 class="de">Was wir von amecu brauchen</h3>
+        <ul class="de"><li>Zugang zum Shop-Backend (Produktfelder) bzw. Ansprechpartner der Agentur</li><li>Technische Daten der EGRET-Modelle & Kompatibilitätsliste bestätigen</li><li>WhatsApp-Business-Nummer und Öffnungszeiten für Probefahrten</li><li>Einverständnis zur Vorbelegung des Auftragsformulars</li></ul>
+        
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="de">Erstellt von <b>AG KI • Bremen</b> · Grundlage: öffentlich sichtbare Seiten von scootstore.amecu.de und amecu.de, Stand 22.12.2026. Keine Rechtsberatung. Auswahl wird nur lokal auf diesem Gerät gespeichert.</div>
+    
+  </footer>
+</main>
+
+<div class="dock">
+  <div class="wrap">
+    <div class="count"><span id="selN">0</span>/<span id="totN">0</span> <small><span class="de">ausgewählt</span></small></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <button class="dbtn sec" type="button" id="btnReset"><span class="de">Zurücksetzen</span></button>
+    <button class="dbtn sec" type="button" id="btnCopy"><span class="de">Liste kopieren</span></button>
+    <button class="dbtn pri" type="button" id="btnPrint"><span class="de">PDF / Drucken</span></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY='amecu-audit-v1';
+  var items=[].slice.call(document.querySelectorAll('.item'));
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+
+  function render(){
+    var tot=items.length, on=0, per={};
+    items.forEach(function(it){
+      var id=it.dataset.id, b=it.dataset.b, chk=!!state[id];
+      it.classList.toggle('on',chk); it.querySelector('input').checked=chk;
+      per[b]=per[b]||[0,0]; per[b][1]++; if(chk){per[b][0]++;on++}
+    });
+    document.getElementById('selN').textContent=on;
+    document.getElementById('totN').textContent=tot;
+    document.getElementById('progBar').style.width=(tot?on/tot*100:0)+'%';
+    Object.keys(per).forEach(function(b){
+      document.querySelector('[data-count="'+b+'"]').textContent=per[b][0]+'/'+per[b][1];
+      document.querySelector('[data-bar="'+b+'"]').style.width=(per[b][0]/per[b][1]*100)+'%';
+    });
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+  items.forEach(function(it){
+    it.querySelector('input').addEventListener('change',function(e){
+      state[it.dataset.id]=e.target.checked; if(!e.target.checked) delete state[it.dataset.id];
+      save(); render();
+      if(navigator.vibrate) navigator.vibrate(8);
+    });
+  });
+
+  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},1800)}
+
+  document.getElementById('btnReset').addEventListener('click',function(){
+    if(!confirm('Alle Haken zurücksetzen?'))return;
+    state={};save();render();toast('Zurückgesetzt');
+  });
+  document.getElementById('btnCopy').addEventListener('click',function(){
+    var out=['amecu × AG KI • Bremen — ausgewählte Punkte',''];
+    items.forEach(function(it){
+      if(!state[it.dataset.id])return;
+      var t=it.querySelector('.ititle .de'); out.push('☑ '+it.dataset.id+' '+(t?t.textContent.trim():''));
+    });
+    if(out.length===2){toast('Nichts ausgewählt');return}
+    var txt=out.join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Kopiert')},function(){prompt('',txt)});
+  });
+  document.getElementById('btnPrint').addEventListener('click',function(){
+    var any=Object.keys(state).length>0;
+    document.body.classList.toggle('print-sel',any);
+    window.print();
+    setTimeout(function(){document.body.classList.remove('print-sel')},500);
+  });
+  var fAll=document.getElementById('fAll'), fOn=document.getElementById('fOn');
+  fAll.addEventListener('click',function(){document.body.classList.remove('only-on');fAll.setAttribute('aria-pressed','true');fOn.setAttribute('aria-pressed','false')});
+  fOn.addEventListener('click',function(){document.body.classList.add('only-on');fOn.setAttribute('aria-pressed','true');fAll.setAttribute('aria-pressed','false')});
+
+  render();
+})();
+</script>
+</body>
+</html>
