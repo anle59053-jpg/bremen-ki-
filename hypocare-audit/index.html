@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>HypoCare × AG KI • Bremen — Digitalisierung & KI</title>
+<style>
+:root{
+  --ink:#0a0f1e; --ink2:#111830; --card:#141c36; --line:rgba(255,255,255,.09);
+  --txt:#eef1f8; --mut:#9aa4bf; --gold:#d9b66f; --gold2:#f3dca6;
+  --teal:#4fd1b5; --red:#ff7a7a; --blue:#7aa8ff; --violet:#b48cff;
+  --r:20px; --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ink);color:var(--txt);line-height:1.55;overflow-x:hidden;
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(217,182,111,.13),transparent 60%),
+  radial-gradient(900px 500px at -10% 30%,rgba(79,209,181,.07),transparent 60%)}
+html[data-lang=de] .ru, html[data-lang=ru] .de{display:none!important}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);
+  background:rgba(10,15,30,.72);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a37f3c);
+  display:grid;place-items:center;color:#1b1406;font-weight:800;font-size:13px;box-shadow:0 4px 18px rgba(217,182,111,.35)}
+.brand small{color:var(--mut);font-weight:500}
+nav.links{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+nav.links a{text-decoration:none}nav.links a:hover{color:var(--txt)}
+.lang{display:flex;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:650;color:var(--mut);transition:.2s}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1b1406}
+@media(max-width:860px){nav.links{display:none}.brand small{display:none}}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(217,182,111,.35);padding:6px 12px;border-radius:999px;background:rgba(217,182,111,.06)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6.2vw,64px);line-height:1.06;letter-spacing:-.015em;margin:22px 0 18px}
+h1 em{font-style:italic;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2.1vw,19px);color:var(--mut);max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.kpi{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font-family:var(--serif);font-size:28px;font-weight:600;color:var(--gold2)}
+.kpi span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:650;font-size:15px;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1406;border:0;box-shadow:0 8px 30px rgba(217,182,111,.25)}
+
+section{padding:64px 0}
+.sh{margin-bottom:30px}
+.sh .num{font-size:12px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;font-weight:650}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.2vw,42px);line-height:1.12;margin:8px 0 10px;letter-spacing:-.01em}
+.sh p{color:var(--mut);max-width:680px}
+
+/* before/after */
+.ba{display:grid;gap:14px}
+.ba-row{display:grid;grid-template-columns:1fr 48px 1fr;align-items:stretch;gap:0}
+.ba-c{border-radius:var(--r);padding:18px 20px;border:1px solid var(--line)}
+.ba-c.before{background:linear-gradient(180deg,rgba(255,122,122,.08),rgba(255,122,122,.02));border-color:rgba(255,122,122,.22)}
+.ba-c.after{background:linear-gradient(180deg,rgba(79,209,181,.10),rgba(79,209,181,.02));border-color:rgba(79,209,181,.28)}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.before .tag{color:var(--red)}.after .tag{color:var(--teal)}
+.ba-c h3{font-size:17px;margin:6px 0 4px;font-weight:650}
+.ba-c p{font-size:14px;color:var(--mut)}
+.arrow{display:grid;place-items:center;color:var(--gold);font-size:22px}
+@media(max-width:760px){.ba-row{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:34px}}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px;opacity:.85}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 14px;position:relative;text-align:center}
+.step .ic{width:46px;height:46px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;font-size:22px;
+  background:rgba(217,182,111,.1);border:1px solid rgba(217,182,111,.3)}
+.step h4{font-size:14.5px;font-weight:650;margin-bottom:4px}
+.step p{font-size:12.5px;color:var(--mut)}
+.step .t{position:absolute;top:10px;right:12px;font-size:10.5px;color:var(--gold);font-variant-numeric:tabular-nums}
+.step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:14px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);z-index:1}
+.step.pulse .ic{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,182,111,.45)}50%{box-shadow:0 0 0 10px rgba(217,182,111,0)}}
+@media(max-width:960px){.flow{grid-template-columns:repeat(3,1fr)}.step:nth-child(3)::after{display:none}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}.step{text-align:left;display:grid;grid-template-columns:46px 1fr;gap:4px 14px;align-items:center}
+  .step .ic{margin:0;grid-row:span 2}.step::after{display:none}
+  .step:not(:last-child)::before{content:"";position:absolute;left:36px;bottom:-13px;width:2px;height:14px;background:var(--gold)}}
+.flow-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:20px}
+@media(max-width:860px){.flow-grid{grid-template-columns:1fr}}
+.chat{background:#0d1326;border:1px solid var(--line);border-radius:26px;padding:16px;max-width:420px;width:100%;justify-self:center}
+.chat-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px;font-size:13.5px}
+.chat-h .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.chat-h small{color:var(--mut);margin-left:auto;font-size:11px}
+.msg{max-width:86%;padding:9px 13px;border-radius:16px;font-size:13.5px;margin:6px 0;line-height:1.45;opacity:0;transform:translateY(6px);transition:.45s}
+.msg.show{opacity:1;transform:none}
+.msg.u{background:var(--gold);color:#1b1406;margin-left:auto;border-bottom-right-radius:5px}
+.msg.a{background:#1b2444;border-bottom-left-radius:5px}
+.msg.sys{background:rgba(79,209,181,.12);border:1px solid rgba(79,209,181,.3);color:var(--teal);font-size:12px;max-width:100%;text-align:center}
+.guard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.guard h4{font-size:15px;margin-bottom:10px}
+.guard li{list-style:none;font-size:13.5px;color:var(--mut);padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+.guard li:last-child{border:0}.guard li b{color:var(--txt);font-weight:600}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:20px}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:10px 6px;border-radius:10px;font-weight:650;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1406}
+.sl{margin:16px 0}
+.sl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.sl label output{font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--gold) var(--p,50%),#28314f var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#28314f}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--gold)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{background:linear-gradient(160deg,rgba(217,182,111,.16),rgba(217,182,111,.03));border:1px solid rgba(217,182,111,.3);border-radius:16px;padding:16px}
+.big.full{grid-column:1/-1}
+.big span{font-size:12.5px;color:var(--mut);display:block}
+.big b{font-family:var(--serif);font-size:clamp(30px,5vw,44px);font-weight:600;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.15}
+.big small{font-size:12.5px;color:var(--mut)}
+.bars{margin-top:18px}
+.bar{display:grid;grid-template-columns:1fr auto;font-size:13px;margin:10px 0 4px;color:var(--mut)}
+.bar b{color:var(--txt);font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:8px;background:#222b48;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--teal),#8be8d3);transition:width .4s ease}
+.fill.off{background:#2b3557}
+
+/* modules */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:var(--mut);font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold2);background:rgba(217,182,111,.08)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;transition:.25s}
+.mod:hover{transform:translateY(-3px);border-color:rgba(217,182,111,.4)}
+.mod.hide{display:none}
+.mod .top{display:flex;justify-content:space-between;align-items:center}
+.mod .n{font-family:var(--serif);font-size:15px;color:var(--gold)}
+.mod .e{font-size:24px}
+.mod h3{font-size:16.5px;font-weight:650;line-height:1.3}
+.mod p{font-size:13.5px;color:var(--mut);flex:1}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:11px;padding:4px 9px;border-radius:999px;background:#1d2645;color:#c9d1e8;font-weight:600}
+.pill.g{background:rgba(79,209,181,.13);color:var(--teal)}
+.pill.s{background:rgba(122,168,255,.13);color:var(--blue)}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media(max-width:900px){.pk{grid-template-columns:1fr}}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;position:relative}
+.pack.rec{border-color:var(--gold);box-shadow:0 20px 60px rgba(217,182,111,.12)}
+.pack .badge{position:absolute;top:-12px;left:24px;background:var(--gold);color:#1b1406;font-size:11.5px;font-weight:750;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+.pack h3{font-family:var(--serif);font-size:28px;font-weight:600}
+.pack .sub{color:var(--mut);font-size:14px;margin:2px 0 16px}
+.pack .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pack .stats div{background:var(--ink2);border-radius:12px;padding:10px 12px}
+.pack .stats b{display:block;font-size:19px;color:var(--gold2)}
+.pack .stats span{font-size:11.5px;color:var(--mut)}
+.pack ul{list-style:none;flex:1}
+.pack li{font-size:14px;padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+.pack li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:800}
+.pack .price{margin-top:16px;font-size:13.5px;color:var(--mut)}
+.pack .price b{color:var(--txt);font-size:17px}
+.dot1{color:#57d68d}.dot2{color:var(--blue)}.dot3{color:var(--violet)}
+
+/* next */
+.next{background:linear-gradient(135deg,rgba(217,182,111,.16),rgba(79,209,181,.06));border:1px solid rgba(217,182,111,.35);border-radius:28px;padding:36px;text-align:center}
+.next h2{margin-top:0}
+.next p{color:var(--mut);max-width:640px;margin:0 auto 22px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:0 auto 24px;text-align:left}
+.steps3 div{background:rgba(10,15,30,.5);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px}
+.steps3 b{color:var(--gold2);display:block;font-family:var(--serif);font-size:20px}
+@media(max-width:700px){.steps3{grid-template-columns:1fr}.next{padding:26px 18px}}
+footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom));color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.msg{opacity:1;transform:none}.step.pulse .ic{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <div class="brand"><div class="logo">KI</div>AG KI • Bremen <small>× HypoCare</small></div>
+    <nav class="links">
+      <a href="#ba"><span class="de">Vorher/Nachher</span><span class="ru">Было/Стало</span></a>
+      <a href="#flow"><span class="de">KI-Assistent</span><span class="ru">ИИ-ассистент</span></a>
+      <a href="#calc"><span class="de">Rechner</span><span class="ru">Калькулятор</span></a>
+      <a href="#mods"><span class="de">Module</span><span class="ru">Модули</span></a>
+      <a href="#pk"><span class="de">Pakete</span><span class="ru">Пакеты</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Язык">
+      <button type="button" data-set="de" aria-pressed="true">DE</button>
+      <button type="button" data-set="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="de">Digitalisierungs-Angebot · Dezember 2026</span><span class="ru">Предложение по дигитализации · декабрь 2026</span></span>
+    <h1 class="de">HypoCare: Jede Anfrage beantwortet. <em>Rund um die Uhr.</em></h1>
+    <h1 class="ru">HypoCare: ответ на каждую заявку. <em>Круглосуточно.</em></h1>
+    <p class="lead de">Ihr Fundament ist stark. Wir sorgen dafür, dass Abend- und Wochenendanfragen nicht mehr verloren gehen und Ihre Berater weniger Zeit mit Papier verbringen. Start in 3 Tagen, ohne Website-Umbau.</p>
+    <p class="lead ru">Фундамент у вас сильный. Мы сделаем так, чтобы вечерние и выходные заявки больше не терялись, а консультанты меньше времени тратили на бумаги. Старт за 3 дня, без переделки сайта.</p>
+    <div class="kpis">
+      <div class="kpi"><b>15</b><span class="de">Jahre Erfahrung</span><span class="ru">лет опыта</span></div>
+      <div class="kpi"><b>150+</b><span class="de">Bankpartner</span><span class="ru">банков-партнёров</span></div>
+      <div class="kpi"><b>100 Mio. €</b><span class="de">vermitteltes Volumen</span><span class="ru">объём сделок</span></div>
+      <div class="kpi"><b>5,0 ★</b><span class="de">ProvenExpert</span><span class="ru">на ProvenExpert</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="#calc"><span class="de">Ersparnis berechnen →</span><span class="ru">Посчитать экономию →</span></a>
+      <a class="btn" href="#pk"><span class="de">Pakete ansehen</span><span class="ru">Смотреть пакеты</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="ba">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div class="num">01</div>
+      <h2 class="de">Engpässe heute → Lösung von AG KI</h2>
+      <h2 class="ru">Узкие места сегодня → решение AG KI</h2>
+      <p class="de">Wo im Anfrageprozess von hypocare.de heute Interessenten und Beraterzeit verloren gehen.</p>
+      <p class="ru">Где в воронке заявок hypocare.de сегодня теряются клиенты и время консультантов.</p>
+    </div>
+    <div class="ba">
+      <div class="ba-row reveal">
+        <div class="ba-c before"><div class="tag de">Vorher</div><div class="tag ru">Было</div>
+          <h3 class="de">Formular mit 7 Pflichtfeldern</h3><h3 class="ru">Форма с 7 обязательными полями</h3>
+          <p class="de">Straße, Hausnummer, PLZ schon beim Erstkontakt, aber keine Frage nach Summe oder Eigenkapital.</p>
+          <p class="ru">Улица, номер дома и PLZ уже при первом контакте, но ни слова о сумме и Eigenkapital.</p></div>
+        <div class="arrow">→</div>
+        <div class="ba-c after"><div class="tag de">Nachher</div><div class="tag ru">Стало</div>
+          <h3 class="de">3 Felder + KI-Vorqualifizierung</h3><h3 class="ru">3 поля + ИИ-квалификация</h3>
+          <p class="de">Name, Kontakt, Vorhaben. Summe, Eigenkapital und Zeitrahmen fragt der Assistent im Gespräch ab.</p>
+          <p class="ru">Имя, контакт, цель. Сумму, Eigenkapital и сроки ассистент уточнит в диалоге.</p></div>
+      </div>
+      <div class="ba-row reveal">
+        <div class="ba-c before"><div class="tag de">Vorher</div><div class="tag ru">Было</div>
+          <h3 class="de">Freitag 21 Uhr → Antwort am Montag</h3><h3 class="ru">Пятница, 21:00 → ответ в понедельник</h3>
+          <p class="de">Nur Mo–Fr 8–18 Uhr. Kein WhatsApp, kein Chat. In der Zwischenzeit schreibt der Interessent Interhyp & Co.</p>
+          <p class="ru">Только Пн–Пт 8–18. Ни WhatsApp, ни чата. Тем временем клиент пишет Interhyp и подобным.</p></div>
+        <div class="arrow">→</div>
+        <div class="ba-c after"><div class="tag de">Nachher</div><div class="tag ru">Стало</div>
+          <h3 class="de">Antwort in Sekunden, 24/7</h3><h3 class="ru">Ответ за секунды, 24/7</h3>
+          <p class="de">KI-Assistent auf Website, WhatsApp und Telegram, direkte Terminbuchung und Lead-Alarm aufs Berater-Handy.</p>
+          <p class="ru">ИИ-ассистент на сайте, в WhatsApp и Telegram, сразу запись на встречу и Lead-Alarm на телефон консультанта.</p></div>
+      </div>
+      <div class="ba-row reveal">
+        <div class="ba-c before"><div class="tag de">Vorher</div><div class="tag ru">Было</div>
+          <h3 class="de">Unterlagen per E-Mail & von Hand prüfen</h3><h3 class="ru">Unterlagen по почте и проверка вручную</h3>
+          <p class="de">Gehaltsabrechnungen, Exposé, Grundbuch: Fehlendes fällt erst nach Tagen auf, danach kommen Rückfragen der Bank.</p>
+          <p class="ru">Gehaltsabrechnungen, Exposé, Grundbuch: чего не хватает, выясняется через несколько дней, потом приходят дозапросы банка.</p></div>
+        <div class="arrow">→</div>
+        <div class="ba-c after"><div class="tag de">Nachher</div><div class="tag ru">Стало</div>
+          <h3 class="de">Upload-Portal + KI-Dokumentenprüfer</h3><h3 class="ru">Портал загрузки + ИИ-проверка документов</h3>
+          <p class="de">Die KI erkennt den Dokumenttyp, prüft Aktualität und Vollständigkeit und fordert Fehlendes automatisch nach. Die Endkontrolle macht der Berater.</p>
+          <p class="ru">ИИ определяет тип документа, проверяет актуальность и комплектность и сам дозапрашивает недостающее. Финальную проверку делает консультант.</p></div>
+      </div>
+      <div class="ba-row reveal">
+        <div class="ba-c before"><div class="tag de">Vorher</div><div class="tag ru">Было</div>
+          <h3 class="de">Nur Deutsch, Termine per Telefon</h3><h3 class="ru">Только немецкий, запись по телефону</h3>
+          <p class="de">Expats und russischsprachige Familien in Bremen finden keinen Zugang. Für jeden Termin gehen 2–4 Nachrichten hin und her.</p>
+          <p class="ru">Экспаты и русскоязычные семьи Бремена не находят подход. На каждую встречу уходит 2–4 сообщения.</p></div>
+        <div class="arrow">→</div>
+        <div class="ba-c after"><div class="tag de">Nachher</div><div class="tag ru">Стало</div>
+          <h3 class="de">DE · EN · RU + Online-Terminbuchung</h3><h3 class="ru">DE · EN · RU + онлайн-запись</h3>
+          <p class="de">Mehrsprachiger Assistent, Büro Bremen / Telefon / Video selbst buchen, Erinnerungen 24 h und 1 h vorher.</p>
+          <p class="ru">Мультиязычный ассистент, самостоятельная запись (офис в Бремене / телефон / видео), напоминания за 24 ч и за 1 ч.</p></div>
+      </div>
+    </div>
+    <p class="note de">Grundlage: Analyse von hypocare.de vom 21.12.2026. Laut HBR-Studie „The Short Life of Online Sales Leads“ ist die Qualifizierungschance bei Antwort innerhalb einer Stunde rund 7× höher.</p>
+    <p class="note ru">Основа: анализ hypocare.de от 21.12.2026. По исследованию HBR «The Short Life of Online Sales Leads» при ответе в течение часа шанс квалифицировать лид примерно в 7 раз выше.</p>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div class="num">02</div>
+      <h2 class="de">So arbeitet der KI-Assistent</h2>
+      <h2 class="ru">Как работает ИИ-ассистент</h2>
+      <p class="de">Vom ersten Klick am Freitagabend bis zur fertigen Akte am Montagmorgen, ohne dass ein Berater Daten abtippt.</p>
+      <p class="ru">От первого клика в пятницу вечером до готового дела в понедельник утром, без ручного ввода данных консультантом.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="step"><span class="t">Fr 22:14</span><div class="ic">💬</div><h4 class="de">Interessent fragt</h4><h4 class="ru">Клиент пишет</h4><p class="de">Website, WhatsApp oder Telegram, auf DE/EN/RU</p><p class="ru">Сайт, WhatsApp или Telegram, на DE/EN/RU</p></div>
+      <div class="step pulse"><span class="t">+3 s</span><div class="ic">🤖</div><h4 class="de">KI antwortet & qualifiziert</h4><h4 class="ru">ИИ отвечает и квалифицирует</h4><p class="de">Auf Basis der HypoCare-Inhalte: Vorhaben, Summe, Eigenkapital</p><p class="ru">По текстам HypoCare: цель, сумма, Eigenkapital</p></div>
+      <div class="step"><span class="t">+2 min</span><div class="ic">📅</div><h4 class="de">Termin gebucht</h4><h4 class="ru">Встреча назначена</h4><p class="de">Büro Bremen, Telefon oder Video, mit Erinnerung</p><p class="ru">Офис в Бремене, телефон или видео, с напоминанием</p></div>
+      <div class="step"><span class="t">+2 min</span><div class="ic">🔔</div><h4 class="de">Lead-Alarm</h4><h4 class="ru">Lead-Alarm</h4><p class="de">Push an den Berater, Details nur über sicheren Link</p><p class="ru">Push консультанту, детали только по защищённой ссылке</p></div>
+      <div class="step"><span class="t">Sa–So</span><div class="ic">📄</div><h4 class="de">Unterlagen + KI-Check</h4><h4 class="ru">Unterlagen + ИИ-проверка</h4><p class="de">Gehaltsabrechnung & Exposé prüfen, Fehlendes nachfordern</p><p class="ru">Проверка Gehaltsabrechnung и Exposé, дозапрос недостающего</p></div>
+      <div class="step"><span class="t">Mo 9:00</span><div class="ic">👔</div><h4 class="de">Berater berät</h4><h4 class="ru">Консультант консультирует</h4><p class="de">Fertige Akte im CRM, volle Zeit für die Beratung</p><p class="ru">Готовое дело в CRM, всё время уходит на консультацию</p></div>
+    </div>
+
+    <div class="flow-grid">
+      <div class="chat reveal" id="chat" aria-label="Demo-Dialog">
+        <div class="chat-h"><span class="dot"></span><b>HypoCare KI-Assistent</b><small class="de">KI · antwortet sofort</small><small class="ru">ИИ · отвечает сразу</small></div>
+        <div id="msgs"></div>
+      </div>
+      <div class="guard reveal">
+        <h4 class="de">🔒 Sicher & rechtskonform by Design</h4>
+        <h4 class="ru">🔒 Безопасно и по закону с самого начала</h4>
+        <ul>
+          <li><span>🇪🇺</span><span class="de"><b>EU-Hosting</b> + AVV nach Art. 28 DSGVO</span><span class="ru"><b>Хостинг в ЕС</b> + AVV по Art. 28 DSGVO</span></li>
+          <li><span>🏷️</span><span class="de"><b>Als KI gekennzeichnet</b> (AI Act Art. 50), Übergabe an einen Menschen jederzeit</span><span class="ru"><b>Помечен как ИИ</b> (AI Act Art. 50), передача человеку в любой момент</span></li>
+          <li><span>⚖️</span><span class="de"><b>Keine Darlehensberatung</b> durch die KI: die bleibt beim Berater nach § 34i</span><span class="ru"><b>ИИ не консультирует по кредиту</b>: это делает консультант по § 34i</span></li>
+          <li><span>🧑‍💼</span><span class="de"><b>Keine automatisierten Bonitätsentscheidungen</b> (Art. 22 DSGVO)</span><span class="ru"><b>Никаких автоматических решений о кредитоспособности</b> (Art. 22 DSGVO)</span></li>
+          <li><span>📵</span><span class="de"><b>Finanzdaten nie im Messenger</b>, Dokumente nur im verschlüsselten Portal</span><span class="ru"><b>Финансовые данные никогда не идут в мессенджер</b>, документы только в зашифрованном портале</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div class="num">03</div>
+      <h2 class="de">Zeitersparnis-Rechner für Ihre Berater</h2>
+      <h2 class="ru">Калькулятор экономии времени консультантов</h2>
+      <p class="de">Tragen Sie Ihre eigenen Zahlen ein. Alle Werte sind Schätzungen auf transparenten Annahmen.</p>
+      <p class="ru">Подставьте свои цифры. Все значения — оценки на прозрачных допущениях.</p>
+    </div>
+    <div class="calc reveal">
+      <div class="panel">
+        <div class="seg" role="group" aria-label="Paket">
+          <button type="button" data-pkg="start" aria-pressed="false">Start</button>
+          <button type="button" data-pkg="business" aria-pressed="true">Business</button>
+          <button type="button" data-pkg="pro" aria-pressed="false">Pro</button>
+        </div>
+        <div class="sl"><label><span><span class="de">Anfragen pro Monat</span><span class="ru">Заявок в месяц</span></span><output id="o-leads"></output></label><input type="range" id="leads" min="5" max="150" step="1" value="30"></div>
+        <div class="sl"><label><span><span class="de">Berater</span><span class="ru">Консультантов</span></span><output id="o-staff"></output></label><input type="range" id="staff" min="1" max="8" step="1" value="2"></div>
+        <div class="sl"><label><span><span class="de">Abschlüsse pro Monat</span><span class="ru">Сделок в месяц</span></span><output id="o-deals"></output></label><input type="range" id="deals" min="1" max="30" step="1" value="6"></div>
+        <div class="sl"><label><span><span class="de">Beratungstermine pro Monat</span><span class="ru">Встреч в месяц</span></span><output id="o-appts"></output></label><input type="range" id="appts" min="5" max="120" step="1" value="20"></div>
+        <div class="sl"><label><span><span class="de">Interner Stundensatz</span><span class="ru">Стоимость часа консультанта</span></span><output id="o-rate"></output></label><input type="range" id="rate" min="30" max="150" step="5" value="60"></div>
+        <div class="sl"><label><span><span class="de">Provision pro Finanzierung</span><span class="ru">Комиссия за сделку</span></span><output id="o-prov"></output></label><input type="range" id="prov" min="1000" max="8000" step="250" value="3000"></div>
+      </div>
+      <div class="panel">
+        <div class="res">
+          <div class="big full"><span class="de">Gesparte Beraterstunden pro Monat</span><span class="ru">Сэкономлено часов консультантов в месяц</span><b id="r-hours">0</b><small id="r-weeks"></small></div>
+          <div class="big"><span class="de">Wert der Zeit / Monat</span><span class="ru">Стоимость времени / мес.</span><b id="r-eur">0</b></div>
+          <div class="big"><span class="de">Zusatz-Umsatz / Monat*</span><span class="ru">Доп. выручка / мес.*</span><b id="r-rev">0</b></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <p class="note de">Annahmen: Vorqualifizierung 20 → 5 Min. pro Anfrage · Terminabstimmung 15 → 2 Min. · Unterlagenprüfung 3 → 1 Std. pro Abschluss · Postfach 40 → 15 Min. pro Tag und Berater (21 Tage) · Pro +25 % durch Mehrsprachigkeit und Telefon-KI. *Zusätzliche Abschlüsse: +15 % (Pro +25 %) Anfragen außerhalb der Bürozeiten × 20 % Abschlussquote.</p>
+        <p class="note ru">Допущения: квалификация 20 → 5 мин. на заявку · согласование встречи 15 → 2 мин. · сверка документов 3 → 1 ч на сделку · почта 40 → 15 мин. в день на консультанта (21 день) · Pro +25 % за счёт мультиязычности и голосового ИИ. *Доп. сделки: +15 % (Pro +25 %) заявок вне рабочих часов × 20 % конверсии в сделку.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="mods">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div class="num">04</div>
+      <h2 class="de">Alle Digitalisierungs-Module</h2>
+      <h2 class="ru">Все модули дигитализации</h2>
+      <p class="de">10 Bausteine plus Bonus, vom 1-Tages-Quick-Win bis zum mehrsprachigen Relaunch. Nach Paket filtern:</p>
+      <p class="ru">10 модулей плюс бонус, от быстрого результата за 1 день до мультиязычного релонча. Фильтр по пакету:</p>
+    </div>
+    <div class="chips" role="group">
+      <button class="chip" type="button" data-f="all" aria-pressed="true"><span class="de">Alle</span><span class="ru">Все</span></button>
+      <button class="chip" type="button" data-f="start" aria-pressed="false">🟢 Start</button>
+      <button class="chip" type="button" data-f="business" aria-pressed="false">🔵 Business</button>
+      <button class="chip" type="button" data-f="pro" aria-pressed="false">🟣 Pro</button>
+    </div>
+    <div class="mods" id="modlist"></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="pk">
+  <div class="wrap">
+    <div class="sh reveal">
+      <div class="num">05</div>
+      <h2 class="de">3 Pakete — klar in Ergebnis, Dauer und Ersparnis</h2>
+      <h2 class="ru">3 пакета: понятный результат, срок и экономия</h2>
+      <p class="de">Ersparnis bei 2 Beratern, 30 Anfragen und 6 Abschlüssen pro Monat. Preise sind Richtwerte nach dem Briefing.</p>
+      <p class="ru">Экономия посчитана для 2 консультантов, 30 заявок и 6 сделок в месяц. Цены ориентировочные, уточняются после брифинга.</p>
+    </div>
+    <div class="pk">
+      <div class="pack reveal">
+        <h3><span class="dot1">●</span> Start</h3>
+        <div class="sub de">In 3 Tagen live, ohne Website-Umbau</div><div class="sub ru">Запуск за 3 дня, без переделки сайта</div>
+        <div class="stats"><div><b>3 <span class="de">Tage</span><span class="ru">дня</span></b><span class="de">bis live</span><span class="ru">до запуска</span></div><div><b>≈ 10 h</b><span class="de">pro Monat gespart</span><span class="ru">экономия в месяц</span></div></div>
+        <ul class="de"><li>Lead-Alarm aufs Handy</li><li>Kurzformular mit 3 Feldern</li><li>WhatsApp & Telegram</li><li>KI-Assistent 24/7 (DE/EN/RU)</li><li>Auto-Antwort + Unterlagen-Checkliste</li><li>Bonus: Website-Hygiene</li></ul>
+        <ul class="ru"><li>Lead-Alarm на телефон</li><li>Короткая форма из 3 полей</li><li>WhatsApp и Telegram</li><li>ИИ-ассистент 24/7 (DE/EN/RU)</li><li>Автоответ + чек-лист документов</li><li>Бонус: гигиена сайта</li></ul>
+        <div class="price"><b>990–1.490 €</b> <span class="de">einmalig + 49–99 €/Monat · amortisiert mit dem 1. Zusatzabschluss</span><span class="ru">разово + 49–99 €/мес. · окупается с 1-й доп. сделки</span></div>
+      </div>
+      <div class="pack rec reveal">
+        <span class="badge de">EMPFEHLUNG</span><span class="badge ru">РЕКОМЕНДУЕМ</span>
+        <h3><span class="dot2">●</span> Business</h3>
+        <div class="sub de">Prozessautomatisierung in 2–4 Wochen</div><div class="sub ru">Автоматизация процессов за 2–4 недели</div>
+        <div class="stats"><div><b>2–4 <span class="de">Wo.</span><span class="ru">нед.</span></b><span class="de">Umsetzung</span><span class="ru">внедрение</span></div><div><b>≈ 44 h</b><span class="de">pro Monat gespart</span><span class="ru">экономия в месяц</span></div></div>
+        <ul class="de"><li>Alles aus Start</li><li>Online-Terminbuchung + Erinnerungen</li><li>Unterlagen-Portal + KI-Prüfer (Gehaltsabrechnung, Exposé)</li><li>KI-Postfach info@ (DE/EN/RU)</li><li>CRM-Pipeline bis zur Auszahlung</li><li>Anschluss-Radar + Bewertungsanfragen</li></ul>
+        <ul class="ru"><li>Всё из Start</li><li>Онлайн-запись + напоминания</li><li>Портал Unterlagen + ИИ-проверка (Gehaltsabrechnung, Exposé)</li><li>ИИ-разбор почты info@ (DE/EN/RU)</li><li>CRM-воронка до Auszahlung</li><li>Anschluss-Radar + запрос отзывов</li></ul>
+        <div class="price"><b>2.900–4.900 €</b> <span class="de">einmalig + 99–199 €/Monat</span><span class="ru">разово + 99–199 €/мес.</span></div>
+      </div>
+      <div class="pack reveal">
+        <h3><span class="dot3">●</span> Pro</h3>
+        <div class="sub de">Der digitale Baufinanzierer Bremens</div><div class="sub ru">Цифровой ипотечный брокер Бремена</div>
+        <div class="stats"><div><b>5–8 <span class="de">Wo.</span><span class="ru">нед.</span></b><span class="de">Umsetzung</span><span class="ru">внедрение</span></div><div><b>≈ 55–60 h</b><span class="de">pro Monat gespart</span><span class="ru">экономия в месяц</span></div></div>
+        <ul class="de"><li>Alles aus Business</li><li>Mobile-first-Website DE/EN/RU</li><li>Landingpages: Anschluss, Erstkauf, KfW, Kapitalanlage</li><li>Eigene Rechner mit CRM-Anbindung</li><li>KI-Telefonassistent außerhalb der Bürozeiten</li><li>Vertrauensblock + lokales SEO</li></ul>
+        <ul class="ru"><li>Всё из Business</li><li>Mobile-first-сайт DE/EN/RU</li><li>Лендинги: Anschluss, первая покупка, KfW, Kapitalanlage</li><li>Свои калькуляторы с передачей в CRM</li><li>ИИ-голосовой ассистент вне рабочих часов</li><li>Блок доверия + местное SEO</li></ul>
+        <div class="price"><b>6.900–11.900 €</b> <span class="de">einmalig + 149–249 €/Monat</span><span class="ru">разово + 149–249 €/мес.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section>
+  <div class="wrap">
+    <div class="next reveal">
+      <h2 class="de">Nächster Schritt: 2 Wochen Pilot</h2>
+      <h2 class="ru">Следующий шаг: пилот на 2 недели</h2>
+      <p class="de">Wir starten mit dem KI-Assistenten auf Ihren eigenen Inhalten und schauen uns danach gemeinsam die Zahlen an. Ihr Aufwand: ca. 1 Stunde.</p>
+      <p class="ru">Запускаем ИИ-ассистента на ваших же текстах, а через две недели вместе смотрим цифры. С вашей стороны: около 1 часа.</p>
+      <div class="steps3">
+        <div><b>1</b><span class="de">30-Min.-Briefing: Anfragen, CRM, Abläufe</span><span class="ru">Брифинг 30 мин.: заявки, CRM, процессы</span></div>
+        <div><b>2</b><span class="de">3 Tage Setup, Sie geben die Antworten frei</span><span class="ru">3 дня настройки, вы утверждаете ответы</span></div>
+        <div><b>3</b><span class="de">2 Wochen live, danach Auswertung</span><span class="ru">2 недели в работе, потом разбор результатов</span></div>
+      </div>
+      <a class="btn primary" href="#top" onclick="window.scrollTo({top:0});return false;"><span class="de">AG KI • Bremen — Made in Bremen</span><span class="ru">AG KI • Bremen — сделано в Бремене</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AG KI • Bremen</span>
+    <span class="de">Vertrauliche Präsentation für HypoCare GmbH. Alle Zahlen sind Schätzungen, keine Rechtsberatung.</span>
+    <span class="ru">Конфиденциальная презентация для HypoCare GmbH. Все цифры — оценки, не юридическая консультация.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const T=(de,ru)=>root.dataset.lang==='ru'?ru:de;
+  const nf=()=>new Intl.NumberFormat(root.dataset.lang==='ru'?'ru-RU':'de-DE',{maximumFractionDigits:0});
+
+  /* ---------- modules ---------- */
+  const MODS=[
+    ['🔔','Lead-Alarm','Lead-Alarm','Jede Anfrage sofort als Push an den Berater, im Messenger nur das Thema, Details über sicheren Link.','Каждая заявка сразу приходит push-уведомлением консультанту, в мессенджер только тема, детали по защищённой ссылке.','1 Tag','1 день',0,'start'],
+    ['✍️','Kurzformular (3 Felder)','Короткая форма (3 поля)','Name, Kontakt, Vorhaben statt 7 Pflichtfeldern, mit DSGVO-Hinweis nach Art. 13.','Имя, контакт, цель вместо 7 обязательных полей, с блоком по Art. 13 DSGVO.','1 Tag','1 день',0,'start'],
+    ['📲','WhatsApp & Telegram','WhatsApp и Telegram','Chat-Button mit Auto-Antwort und Terminlink. Für Kunden, die nicht anrufen möchten.','Кнопка чата с автоответом и ссылкой на запись. Для тех, кто не хочет звонить.','1 Tag','1 день',0,'start'],
+    ['🤖','KI-Assistent 24/7 (DE/EN/RU)','ИИ-ассистент 24/7 (DE/EN/RU)','Beantwortet Baufi-, KfW- und Anschlussfragen auf Basis Ihrer Inhalte, qualifiziert und bucht Termine. Eine Zeile Code.','Отвечает на вопросы по Baufi, KfW и Anschluss по вашим текстам, квалифицирует и записывает на встречу. Одна строка кода.','3 Tage','3 дня',0,'start'],
+    ['📧','Smarte Auto-Antwort','Умный автоответ','Sofort-Mail mit nächsten Schritten, persönlicher Unterlagen-Checkliste je Vorhaben und Terminlink.','Письмо сразу после заявки: следующие шаги, персональный чек-лист документов и ссылка на запись.','2 Tage','2 дня',0,'start'],
+    ['📅','Online-Terminbuchung','Онлайн-запись (Terminbuchung)','Büro Bremen / Telefon / Video, Kalender-Sync, Erinnerungen 24 h und 1 h vorher, direkt aus dem Chat.','Офис в Бремене / телефон / видео, синхронизация календаря, напоминания за 24 ч и за 1 ч, прямо из чата.','3–5 Tage','3–5 дней',0,'business'],
+    ['🧾','KI-Prüfer: Gehaltsabrechnung & Exposé','ИИ-проверка: Gehaltsabrechnung и Exposé','Upload-Portal: Die KI erkennt den Typ, prüft Aktualität, Name, Kaufpreis, Wohnfläche, Energieausweis und fordert Fehlendes nach. Die Endkontrolle macht der Berater.','Портал загрузки: ИИ определяет тип, проверяет актуальность, имя, Kaufpreis, Wohnfläche, Energieausweis и дозапрашивает недостающее. Финальная проверка за консультантом.','2–3 Wochen','2–3 недели',0,'business'],
+    ['📥','KI-Postfach info@','ИИ-разбор почты info@','Sortiert Anfragen, Unterlagen und Rückfragen, ordnet sie dem Vorgang zu und entwirft Antworten in DE/EN/RU zur Freigabe.','Сортирует заявки, документы и вопросы, привязывает к делу и готовит черновики ответов на DE/EN/RU на утверждение.','1–2 Wochen','1–2 недели',0,'business'],
+    ['📈','CRM + Anschluss-Radar','CRM + Anschluss-Radar','Pipeline von der Anfrage bis zur Auszahlung. Erinnert 12–36 Monate vor Zinsbindungsende und bittet nach Abschluss automatisch um Bewertungen.','Воронка от заявки до Auszahlung. Напоминает за 12–36 мес. до конца Zinsbindung, после сделки автоматически просит отзыв.','2–3 Wochen','2–3 недели',0,'business'],
+    ['🌍','Website DE/EN/RU + eigene Rechner','Сайт DE/EN/RU + свои калькуляторы','Mobile-first-Relaunch, Landingpages für Bremen, eigene Rechner mit CRM-Anbindung, optional KI-Telefonassistent.','Mobile-first-релонч, лендинги под Бремен, свои калькуляторы с передачей в CRM, опционально голосовой ИИ.','5–8 Wochen','5–8 недель',1,'pro'],
+    ['🛡️','Bonus: Website-Hygiene','Бонус: гигиена сайта','Google Fonts lokal, lang="de", 404 und Favicon, HSTS, einheitliche Telefonnummer, Hinweisliste für das Impressum (DDG, § 34i).','Google Fonts локально, lang="de", 404 и favicon, HSTS, единый телефон, список правок по Impressum (DDG, § 34i).','1 Tag','1 день',0,'start']
+  ];
+  const order={start:0,business:1,pro:2};
+  const list=document.getElementById('modlist');
+  MODS.forEach((m,i)=>{
+    const [e,tde,tru,dde,dru,sde,sru,rebuild,pkg]=m;
+    const el=document.createElement('article');el.className='mod reveal';el.dataset.pkg=pkg;
+    const pk={start:'🟢 Start',business:'🔵 Business',pro:'🟣 Pro'}[pkg];
+    el.innerHTML=`<div class="top"><span class="n">${i<10?String(i+1).padStart(2,'0'):'★'}</span><span class="e">${e}</span></div>
+      <h3><span class="de">${tde}</span><span class="ru">${tru}</span></h3>
+      <p><span class="de">${dde}</span><span class="ru">${dru}</span></p>
+      <div class="pills"><span class="pill s">⏱ <span class="de">${sde}</span><span class="ru">${sru}</span></span>
+      ${rebuild?'':'<span class="pill g"><span class="de">ohne Umbau</span><span class="ru">без переделки</span></span>'}
+      <span class="pill">${pk}</span></div>`;
+    list.appendChild(el);
+  });
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+    const f=c.dataset.f;
+    document.querySelectorAll('.mod').forEach(m=>m.classList.toggle('hide',f!=='all'&&order[m.dataset.pkg]>order[f]));
+  }));
+
+  /* ---------- calculator ---------- */
+  let pkg='business';
+  const ids=['leads','staff','deals','appts','rate','prov'];
+  const v=id=>+document.getElementById(id).value;
+  function paint(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%')}
+  function calc(){
+    const L=v('leads'),S=v('staff'),D=v('deals'),A=v('appts'),R=v('rate'),P=v('prov');
+    const n=nf();
+    document.getElementById('o-leads').textContent=L;
+    document.getElementById('o-staff').textContent=S;
+    document.getElementById('o-deals').textContent=D;
+    document.getElementById('o-appts').textContent=A;
+    document.getElementById('o-rate').textContent=R+' €';
+    document.getElementById('o-prov').textContent=n.format(P)+' €';
+    const items=[
+      {k:'q',de:'Vorqualifizierung',ru:'Квалификация заявок',h:L*15/60,p:'start'},
+      {k:'f',de:'Standardfragen (KI 24/7)',ru:'Типовые вопросы (ИИ 24/7)',h:L*5/60,p:'start'},
+      {k:'t',de:'Terminabstimmung',ru:'Согласование встреч',h:A*13/60,p:'business'},
+      {k:'d',de:'Unterlagenprüfung',ru:'Проверка документов',h:D*2,p:'business'},
+      {k:'m',de:'E-Mail-Postfach',ru:'Разбор почты',h:S*21*25/60,p:'business'}
+    ];
+    let h=0;items.forEach(i=>{i.on=order[i.p]<=order[pkg];if(i.on)h+=i.h});
+    if(pkg==='pro')h*=1.25;
+    const extraDeals=L*(pkg==='pro'?.25:.15)*.2;
+    document.getElementById('r-hours').textContent=n.format(h)+' h';
+    const weeks=h/40;
+    document.getElementById('r-weeks').textContent=T(`≈ ${weeks.toLocaleString('de-DE',{maximumFractionDigits:1})} Arbeitswochen · ${n.format(h*12)} h pro Jahr`,`≈ ${weeks.toLocaleString('ru-RU',{maximumFractionDigits:1})} рабочих недель · ${n.format(h*12)} ч в год`);
+    document.getElementById('r-eur').textContent=n.format(h*R)+' €';
+    document.getElementById('r-rev').textContent='+'+n.format(extraDeals*P)+' €';
+    const max=Math.max(...items.map(i=>i.h),1);
+    document.getElementById('bars').innerHTML=items.map(i=>`<div class="bar"><span>${T(i.de,i.ru)}${i.on?'':' · '+T('ab','от')+' '+i.p[0].toUpperCase()+i.p.slice(1)}</span><b>${i.on?n.format(i.h*(pkg==='pro'?1.25:1))+' h':'—'}</b></div>
+      <div class="track"><div class="fill ${i.on?'':'off'}" style="width:${i.h/max*100}%"></div></div>`).join('');
+  }
+  ids.forEach(id=>{const el=document.getElementById(id);paint(el);el.addEventListener('input',()=>{paint(el);calc()})});
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    pkg=b.dataset.pkg;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();
+  }));
+
+  /* ---------- chat demo ---------- */
+  const CHAT={
+    de:[['u','Hallo, meine Zinsbindung endet 2027. Was soll ich tun?'],
+        ['a','Gute Frage! Mit einem Forward-Darlehen können Sie sich die heutigen Zinsen bis zu 5 Jahre im Voraus sichern. Wie hoch ist die Restschuld ungefähr?'],
+        ['u','Ca. 180.000 €'],
+        ['a','Danke! Ein HypoCare-Berater vergleicht für Sie über 150 Banken. Passt Ihnen Montag, 10:00 Uhr, per Telefon?'],
+        ['u','Ja, gerne 👍'],
+        ['sys','✓ Termin gebucht · Lead-Alarm an Berater gesendet']],
+    ru:[['u','Здравствуйте! У меня в 2027 заканчивается Zinsbindung. Что делать?'],
+        ['a','Хороший вопрос! С Forward-Darlehen можно зафиксировать сегодняшнюю ставку на срок до 5 лет вперёд. Какой примерно остаток долга?'],
+        ['u','Около 180 000 €'],
+        ['a','Спасибо! Консультант HypoCare сравнит для вас предложения более чем 150 банков. Удобно в понедельник в 10:00 по телефону?'],
+        ['u','Да, отлично 👍'],
+        ['sys','✓ Встреча назначена · Lead-Alarm отправлен консультанту']]
+  };
+  let chatTimer=[];
+  function playChat(){
+    chatTimer.forEach(clearTimeout);chatTimer=[];
+    const box=document.getElementById('msgs');box.innerHTML='';
+    CHAT[root.dataset.lang].forEach((m,i)=>{
+      const d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];box.appendChild(d);
+      chatTimer.push(setTimeout(()=>d.classList.add('show'),400+i*1100));
+    });
+  }
+
+  /* ---------- language ---------- */
+  function setLang(l){
+    root.dataset.lang=l;root.lang=l;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+    try{localStorage.setItem('agki-lang',l)}catch(e){}
+    calc();playChat();
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+  let saved='de';try{saved=localStorage.getItem('agki-lang')||'de'}catch(e){}
+  setLang(saved);
+
+  /* ---------- reveal ---------- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+    if(e.target.id==='chat')playChat();}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
